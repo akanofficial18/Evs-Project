@@ -67,7 +67,7 @@ This repository includes a `render.yaml` blueprint configuration ready for one-c
 2. Connect your GitHub repository.
 3. Configure settings:
    - **Environment**: `Node`
-   - **Build Command**: `npm install && npm run build`
+   - **Build Command**: `npm install --legacy-peer-deps && npm run build`
    - **Start Command**: `npm start`
 4. In the **Environment Variables** section, add:
    - `NODE_ENV`: `production`
