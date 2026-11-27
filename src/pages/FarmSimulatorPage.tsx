@@ -319,24 +319,24 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
 
   const healthColor =
     diagnostics.plantHealthPct >= 75
-      ? 'text-[#1E6B2B]'
+      ? 'text-[#D9BE77]'
       : diagnostics.plantHealthPct >= 50
-      ? 'text-[#9A6B04]'
-      : 'text-[#DC2626]';
+      ? 'text-[#FBBF24]'
+      : 'text-[#F87171]';
 
   const waterColor =
     diagnostics.waterStatus === 'Optimal'
-      ? 'text-[#1E6B2B]'
+      ? 'text-[#D9BE77]'
       : diagnostics.waterStatus === 'Dry Stress'
-      ? 'text-[#B45309]'
-      : 'text-[#1D4ED8]';
+      ? 'text-[#FBBF24]'
+      : 'text-[#60A5FA]';
 
   const verdictBadgeClass =
     diagnostics.verdictTier === 'perfect'
-      ? 'bg-[#ECFDF5] border border-[#6EE7B7] text-[#065F46]'
+      ? 'bg-[#C89D3C] text-[#142217]'
       : diagnostics.verdictTier === 'can-grow'
-      ? 'bg-[#FFFBEB] border border-[#FCD34D] text-[#92400E]'
-      : 'bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B]';
+      ? 'bg-[#F59E0B] text-[#142217]'
+      : 'bg-[#EF4444] text-white';
 
   const yieldDeltaVsIdeal = liveYield.yieldPercentOfOptimal - healthyBenchmarkYield.yieldPercentOfOptimal;
 
@@ -345,11 +345,11 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
       {/* Compact Simulator Title + Crop Library Shortcut + Estimate Notice */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#132217]">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#1B3020]">
             {t.simulator.heading} — {activeCrop.varietyName.split(' (')[0]}
           </h1>
-          <p className="text-xs text-[#4A614E]">
-            Interactive 3D visualization and model-generated estimates (educational simulation, not field measurement). Drag to rotate, scroll to zoom.
+          <p className="text-xs text-[#59655E]">
+            Interactive 3D visualization &amp; model-generated estimates (educational simulation, not field measurement). Drag to rotate, scroll to zoom.
           </p>
         </div>
 
@@ -357,15 +357,15 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
           <button
             type="button"
             onClick={onOpenCropLibrary}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-[#132217] border border-[#C6D5C2] hover:border-[#267B33] text-xs font-bold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white border border-[#D4CFC2] hover:border-[#234729] text-xs font-semibold text-[#1B3020] cursor-pointer"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#1E6B2B]" />
+            <BookOpen className="w-3.5 h-3.5 text-[#234729]" />
             {t.simulator.browseLibrary}
           </button>
           <button
             type="button"
             onClick={onOpenSetup}
-            className="px-3.5 py-2 rounded-lg agrivision-btn-gradient text-white text-xs font-bold cursor-pointer"
+            className="px-3.5 py-2 rounded-md bg-[#1B3020] text-white text-xs font-semibold hover:bg-[#234729] cursor-pointer"
           >
             Edit My Farm
           </button>
@@ -373,7 +373,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
       </div>
 
       {/* Main 3D Simulation Stage */}
-      <div className="relative w-full h-[68vh] min-h-[540px] max-h-[780px] rounded-xl overflow-hidden border border-[#C6D5C2] bg-[#EAF2E6] shadow-lg">
+      <div className="relative w-full h-[68vh] min-h-[540px] max-h-[780px] rounded-lg overflow-hidden border border-[#D4CFC2] bg-[#DCE7DE]">
         <Bhumi3DCanvas
           simState={simState}
           cameraPreset={cameraPreset}
@@ -382,47 +382,47 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
           onDiagnosticsChange={setDiagnostics}
         />
 
-        {/* Top-Left Readout HUD (Crisp White Card, No backdrop-blur over WebGL) */}
-        <div className="absolute top-4 left-4 z-10 pointer-events-auto bg-white/95 text-[#132217] border border-[#DCE7D7] rounded-xl px-4 py-3 max-w-[92%] sm:max-w-2xl space-y-1.5 shadow-lg">
+        {/* Top-Left Readout HUD (No backdrop-blur over WebGL) */}
+        <div className="absolute top-4 left-4 z-10 pointer-events-auto bg-[#142217]/95 text-[#F4F2EC] border border-[#2C4731] rounded-lg px-4 py-3 max-w-[92%] sm:max-w-2xl space-y-1.5">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="font-display font-bold text-sm text-[#132217]">
+            <span className="font-display font-semibold text-sm text-white">
               {activeCrop.varietyName.split(' (')[0]}
             </span>
-            <span className="text-[#9AB5A3]" aria-hidden="true">·</span>
-            <span className="text-xs text-[#1E6B2B] font-bold">{userSoilOpt.label}</span>
+            <span className="text-[#6E8B78]" aria-hidden="true">·</span>
+            <span className="text-xs text-[#D9BE77] font-semibold">{userSoilOpt.label}</span>
             <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${verdictBadgeClass}`}>
               {diagnostics.verdictText}
             </span>
-            <span className="font-mono text-[11px] bg-[#132217] text-white font-bold px-2 py-0.5 rounded tabular-nums">
+            <span className="font-mono text-[11px] bg-[#1F3725] border border-[#32513A] text-[#D9BE77] px-2 py-0.5 rounded tabular-nums">
               Day {currentDay} / {totalCropDays}
             </span>
           </div>
 
           {/* Model-Estimated Yield + Visual Changes */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-            <span className="font-mono font-bold text-[#9A6B04] tabular-nums">
+            <span className="font-mono font-bold text-[#D9BE77] tabular-nums">
               Est. Yield (model): {liveYield.formattedPerUnit} ({liveYield.formattedTotal})
             </span>
-            <span className="text-[#384F3C] tabular-nums">
+            <span className="text-[#C8D6C9] tabular-nums">
               {liveYield.yieldPercentOfOptimal}% of ideal
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#4A614E]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#DCEADF]">
             <span>
-              Colour: <strong className="text-[#132217]">{currentVisualSummary.colourText}</strong>
+              Colour: <strong className="text-white">{currentVisualSummary.colourText}</strong>
             </span>
-            <span className="text-[#C6D5C2]" aria-hidden="true">·</span>
+            <span className="text-[#6E8B78]" aria-hidden="true">·</span>
             <span>
-              Size: <strong className="text-[#132217]">{currentVisualSummary.sizeText}</strong>
+              Size: <strong className="text-white">{currentVisualSummary.sizeText}</strong>
             </span>
-            <span className="text-[#C6D5C2]" aria-hidden="true">·</span>
+            <span className="text-[#6E8B78]" aria-hidden="true">·</span>
             <span>
-              Texture: <strong className="text-[#132217]">{currentVisualSummary.textureText}</strong>
+              Texture: <strong className="text-white">{currentVisualSummary.textureText}</strong>
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono tabular-nums pt-0.5 border-t border-[#DCE7D7]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono tabular-nums pt-0.5 border-t border-white/10">
             <span>
               Vigor (est.): <strong className={healthColor}>{diagnostics.plantHealthPct}%</strong>
             </span>
@@ -430,9 +430,9 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
               Water: <strong className={waterColor}>{diagnostics.waterStatus}</strong>
             </span>
             <span>
-              Roots: <strong className="text-[#132217]">{diagnostics.rootDepthCm} cm</strong>
+              Roots: <strong className="text-white">{diagnostics.rootDepthCm} cm</strong>
             </span>
-            <span className="text-[#384F3C]">
+            <span className="text-[#B5C8B8]">
               {simState.temperatureC}°C · {simState.irrigation}
             </span>
           </div>
@@ -440,38 +440,38 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
 
         {/* Dismissible Soil Horizon Inspector when user clicks a 3D soil layer */}
         {selectedHorizon && (
-          <div className="absolute top-4 right-4 z-10 pointer-events-auto w-72 bg-white/95 text-[#132217] border border-[#DCE7D7] rounded-xl p-4 shadow-lg">
+          <div className="absolute top-4 right-4 z-10 pointer-events-auto w-72 bg-[#142217]/95 text-[#F4F2EC] border border-[#2C4731] rounded-lg p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-[11px] font-mono font-bold text-[#9A6B04]">
+                <div className="text-[11px] font-mono text-[#D9BE77]">
                   {selectedHorizon.horizonCode} · {selectedHorizon.depthCm}
                 </div>
-                <h4 className="font-display text-sm font-bold text-[#132217] mt-0.5">
+                <h4 className="font-display text-sm font-semibold text-white mt-0.5">
                   {selectedHorizon.name}
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => onUpdateSim({ selectedLayerId: null })}
-                className="p-1 text-[#4A614E] hover:text-[#132217] rounded-md cursor-pointer"
+                className="p-1 text-[#A3C9A8] hover:text-white rounded-md cursor-pointer"
                 aria-label="Close soil layer details"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs text-[#384F3C] mt-2 leading-relaxed">
+            <p className="text-xs text-[#D4E2D8] mt-2 leading-relaxed">
               {selectedHorizon.texture}. {selectedHorizon.mineralNotes}
             </p>
-            <div className="mt-3 pt-2.5 border-t border-[#DCE7D7] space-y-1.5 text-xs">
+            <div className="mt-3 pt-2.5 border-t border-[#224432] space-y-1.5 text-xs">
               <div className="flex justify-between gap-2">
-                <span className="text-[#4A614E]">Water Role</span>
-                <span className="text-right text-[#132217] font-semibold">
+                <span className="text-[#95B29F]">Water Role</span>
+                <span className="text-right text-white font-medium">
                   {selectedHorizon.moistureCapacity}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-[#4A614E]">Root Activity</span>
-                <span className="text-right text-[#132217] font-semibold">
+                <span className="text-[#95B29F]">Root Activity</span>
+                <span className="text-right text-white font-medium">
                   {selectedHorizon.rootDensity}
                 </span>
               </div>
@@ -489,14 +489,14 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
             <button
               type="button"
               onClick={() => setDockOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-lg rounded-b bg-white/95 text-[#132217] hover:text-[#1E6B2B] border border-[#DCE7D7] text-xs font-semibold whitespace-nowrap shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-t-md rounded-b bg-[#142217]/95 text-[#D8E8DC] hover:text-white border border-[#2C4731] text-xs font-medium whitespace-nowrap cursor-pointer"
             >
               {dockOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
               {dockOpen ? 'Hide Controls (H)' : 'Show Controls (H)'}
             </button>
           </div>
 
-          <div className="bg-white/95 text-[#132217] border border-[#DCE7D7] rounded-xl p-3 space-y-2.5 shadow-xl">
+          <div className="bg-[#142217]/96 text-[#F4F2EC] border border-[#2C4731] rounded-lg p-3 space-y-2.5">
             {/* Row 1: Crop + Soil Switcher + Stage Jump */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -512,7 +512,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     );
                     onUpdateSim({ cropId: e.target.value, simulatedDay: syncedDay });
                   }}
-                  className="agrivision-light-select bg-[#F5F8F3] text-[#132217] border border-[#C6D5C2] rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-[#267B33] max-w-[165px] cursor-pointer"
+                  className="bg-[#1F3725] text-white border border-[#32513A] rounded-md px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-[#D9BE77] max-w-[165px] cursor-pointer"
                 >
                   {INDIAN_CROPS.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -527,7 +527,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                   onChange={(e) =>
                     handleSwitchSoil(e.target.value as Exclude<UserSoilChoice, 'unknown'>)
                   }
-                  className="agrivision-light-select bg-[#F5F8F3] text-[#1E6B2B] border border-[#C6D5C2] rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:border-[#267B33] cursor-pointer"
+                  className="bg-[#1F3725] text-[#D9BE77] border border-[#32513A] rounded-md px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-[#D9BE77] cursor-pointer"
                 >
                   {COMPARABLE_SOILS.map((s) => (
                     <option key={s.soilChoice} value={s.soilChoice}>
@@ -544,10 +544,10 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                       setAutoGrow(false);
                       setSimulatedDay(Math.max(1, Math.round(totalCropDays * st.ratio)));
                     }}
-                    className={`px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-2 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                       simState.growthStage === st.id
-                        ? 'agrivision-btn-gradient text-white'
-                        : 'bg-[#F5F8F3] border border-[#C6D5C2] text-[#1E3323] hover:border-[#267B33]'
+                        ? 'bg-[#C89D3C] text-[#142217] font-bold'
+                        : 'bg-[#1F3725] text-[#C8DFCE] hover:bg-[#234729]'
                     }`}
                   >
                     {st.label}
@@ -564,14 +564,14 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     setSimulatedDay(currentDay - 1);
                   }}
                   title="Previous day (-1d)"
-                  className="p-1.5 rounded-lg bg-[#F5F8F3] text-[#132217] hover:bg-[#EAF2E6] border border-[#C6D5C2] cursor-pointer"
+                  className="p-1.5 rounded-md bg-[#1F3725] text-[#C8DFCE] hover:text-white border border-[#2C4731] cursor-pointer"
                   aria-label="Previous day"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
 
-                <div className="flex items-center gap-2 bg-[#F5F8F3] px-2.5 py-1 rounded-lg border border-[#C6D5C2]">
-                  <span className="font-mono text-[11px] font-bold text-[#9A6B04] tabular-nums whitespace-nowrap">
+                <div className="flex items-center gap-2 bg-[#1F3725] px-2.5 py-1 rounded-md border border-[#2C4731]">
+                  <span className="font-mono text-[11px] text-[#D9BE77] tabular-nums whitespace-nowrap">
                     Day {currentDay}/{totalCropDays}
                   </span>
                   <input
@@ -583,7 +583,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                       setAutoGrow(false);
                       setSimulatedDay(Number(e.target.value));
                     }}
-                    className="w-20 bhumi-slider-light"
+                    className="w-20 bhumi-slider"
                     aria-label="Simulated day slider"
                   />
                 </div>
@@ -595,19 +595,19 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     setSimulatedDay(currentDay + 1);
                   }}
                   title="Next day (+1d)"
-                  className="p-1.5 rounded-lg bg-[#F5F8F3] text-[#132217] hover:bg-[#EAF2E6] border border-[#C6D5C2] cursor-pointer"
+                  className="p-1.5 rounded-md bg-[#1F3725] text-[#C8DFCE] hover:text-white border border-[#2C4731] cursor-pointer"
                   aria-label="Next day"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
 
                 {/* Speed Selectors */}
-                <div className="flex items-center bg-[#F5F8F3] rounded-lg border border-[#C6D5C2] p-0.5 text-[11px]">
+                <div className="flex items-center bg-[#1F3725] rounded-md border border-[#2C4731] p-0.5 text-[11px]">
                   <button
                     type="button"
                     onClick={() => setSpeedMode('1d')}
                     className={`px-2 py-1 rounded cursor-pointer ${
-                      speedMode === '1d' ? 'agrivision-btn-gradient text-white font-bold' : 'text-[#384F3C]'
+                      speedMode === '1d' ? 'bg-[#2C6E49] text-white font-bold' : 'text-[#B5CEBD]'
                     }`}
                   >
                     1d/s
@@ -616,7 +616,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     type="button"
                     onClick={() => setSpeedMode('3d')}
                     className={`px-2 py-1 rounded cursor-pointer ${
-                      speedMode === '3d' ? 'agrivision-btn-gradient text-white font-bold' : 'text-[#384F3C]'
+                      speedMode === '3d' ? 'bg-[#2C6E49] text-white font-bold' : 'text-[#B5CEBD]'
                     }`}
                   >
                     3d/s
@@ -627,8 +627,8 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     title="Fast demonstration preview speed"
                     className={`inline-flex items-center gap-0.5 px-2 py-1 rounded cursor-pointer ${
                       speedMode === 'demo-fast'
-                        ? 'agrivision-sun-gradient text-[#132217] font-bold'
-                        : 'text-[#9A6B04] font-semibold'
+                        ? 'bg-[#B45309] text-white font-bold'
+                        : 'text-[#FCD34D]'
                     }`}
                   >
                     <FastForward className="w-3 h-3" />
@@ -639,10 +639,10 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setAutoGrow((g) => !g)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                     autoGrow
-                      ? 'agrivision-sun-gradient text-[#132217] border-[#C89614]'
-                      : 'agrivision-btn-gradient text-white border-[#1E6B2B]'
+                      ? 'bg-[#C89D3C] text-[#142217] border-[#C89D3C] font-bold'
+                      : 'bg-[#1F3725] text-[#D8E8DC] border-[#2C4731] hover:border-[#4C7F61]'
                   }`}
                 >
                   {autoGrow ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -657,7 +657,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     onResetSim();
                     handleCameraPreset('overview');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F5F8F3] text-[#132217] hover:bg-[#EAF2E6] border border-[#C6D5C2] whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1B2D1F] text-[#C8DFCE] hover:text-white border border-[#2C4633] whitespace-nowrap cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   {t.simulator.reset}
@@ -666,18 +666,18 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
             </div>
 
             {/* Row 2: Camera Angles + Quick Stress Scenario Comparison Presets */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DCE7D7]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#223827]">
               <div className="flex flex-wrap items-center gap-1">
-                <Camera className="w-3.5 h-3.5 text-[#1E6B2B] mr-1" />
+                <Camera className="w-3.5 h-3.5 text-[#A3C9A8] mr-1" />
                 {CAMERA_VIEWS.map((v) => (
                   <button
                     key={v.id}
                     type="button"
                     onClick={() => handleCameraPreset(v.id)}
-                    className={`px-2 py-1 rounded text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-2 py-1 rounded text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                       cameraPreset === v.id
-                        ? 'agrivision-btn-gradient text-white'
-                        : 'bg-[#F5F8F3] text-[#384F3C] hover:text-[#132217] border border-[#C6D5C2]'
+                        ? 'bg-[#2C6E49] text-white'
+                        : 'bg-[#1B2D1F] text-[#B5CEBD] hover:text-white'
                     }`}
                   >
                     {v.label}
@@ -686,7 +686,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="text-[#4A614E] font-medium">Scenarios:</span>
+                <span className="text-[#9AB5A3]">Scenarios:</span>
                 <button
                   type="button"
                   onClick={() =>
@@ -700,7 +700,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                       temperatureC: Math.round((activeCrop.tempMinC + activeCrop.tempMaxC) / 2),
                     })
                   }
-                  className="px-2 py-1 rounded bg-[#ECFDF5] border border-[#6EE7B7] text-[#065F46] font-semibold hover:bg-[#D1FAE5] whitespace-nowrap cursor-pointer"
+                  className="px-2 py-1 rounded bg-[#1A422D] text-[#86EFAC] hover:bg-[#23573B] whitespace-nowrap cursor-pointer"
                 >
                   Healthy
                 </button>
@@ -715,7 +715,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                       irrigation: 'Rainfed',
                     })
                   }
-                  className="px-2 py-1 rounded bg-[#FFFBEB] border border-[#FCD34D] text-[#92400E] font-semibold hover:bg-[#FEF3C7] whitespace-nowrap cursor-pointer"
+                  className="px-2 py-1 rounded bg-[#3B2618] text-[#FCD34D] hover:bg-[#4F3220] whitespace-nowrap cursor-pointer"
                 >
                   Drought Stress
                 </button>
@@ -730,7 +730,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                       fertilizerKgPerAcre: 0,
                     })
                   }
-                  className="px-2 py-1 rounded bg-[#FEFCE8] border border-[#FDE047] text-[#854D0E] font-semibold hover:bg-[#FEF08A] whitespace-nowrap cursor-pointer"
+                  className="px-2 py-1 rounded bg-[#3B3516] text-[#FDE047] hover:bg-[#4D451C] whitespace-nowrap cursor-pointer"
                 >
                   Low Nutrients
                 </button>
@@ -745,7 +745,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                       irrigation: 'Flood',
                     })
                   }
-                  className="px-2 py-1 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#1E40AF] font-semibold hover:bg-[#DBEAFE] whitespace-nowrap cursor-pointer"
+                  className="px-2 py-1 rounded bg-[#16344A] text-[#93C5FD] hover:bg-[#1E4663] whitespace-nowrap cursor-pointer"
                 >
                   Heavy Rain
                 </button>
@@ -759,7 +759,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                       sunlightHours: 5,
                     })
                   }
-                  className="px-2 py-1 rounded bg-[#ECFEFF] border border-[#67E8F9] text-[#155E75] font-semibold hover:bg-[#CFFAFE] whitespace-nowrap cursor-pointer"
+                  className="px-2 py-1 rounded bg-[#1E313B] text-[#A5F3FC] hover:bg-[#27414E] whitespace-nowrap cursor-pointer"
                 >
                   Cold Snap
                 </button>
@@ -769,26 +769,26 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
         </div>
       </div>
 
-      {/* Section 1: Scenario Outcome, Model Yield Estimate & Practical Advice (Crisp White Cards) */}
+      {/* Section 1: Scenario Outcome, Model Yield Estimate & Practical Advice */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 agrivision-white-card rounded-xl p-5 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DCE7D7] pb-3.5">
+        <div className="lg:col-span-7 bg-white border border-[#E2DDD0] rounded-lg p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2DDD0] pb-3.5">
             <div>
-              <div className="text-xs font-semibold text-[#4A614E]">
+              <div className="text-xs font-semibold text-[#59655E]">
                 Model-Generated Simulation Estimate (Not a Field Measurement)
               </div>
-              <h2 className="font-display text-xl font-bold text-[#0D1B10] mt-0.5">
+              <h2 className="font-display text-xl font-semibold text-[#1B3020] mt-0.5">
                 {activeCrop.varietyName.split(' (')[0]} on {userSoilOpt.label}
               </h2>
             </div>
 
             <span
-              className={`text-xs font-bold px-3 py-1.5 rounded-md border ${
+              className={`text-xs font-bold px-3 py-1.5 rounded-md ${
                 currentVisualSummary.tier === 'perfect'
-                  ? 'bg-[#ECFDF5] border-[#6EE7B7] text-[#065F46]'
+                  ? 'bg-[#DCFCE7] text-[#166534]'
                   : currentVisualSummary.tier === 'can-grow'
-                  ? 'bg-[#FFFBEB] border-[#FCD34D] text-[#92400E]'
-                  : 'bg-[#FEF2F2] border-[#FCA5A5] text-[#991B1B]'
+                  ? 'bg-[#FEF3C7] text-[#92400E]'
+                  : 'bg-[#FEE2E2] text-[#991B1B]'
               }`}
             >
               {currentVisualSummary.verdictText}
@@ -796,70 +796,70 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="bg-[#F2F8F1] border border-[#BBD9B5] text-[#132217] rounded-xl p-4">
-              <div className="text-[11px] font-semibold text-[#1E6B2B]">Model Est. Yield Rate</div>
-              <div className="font-mono text-2xl font-bold text-[#9A6B04] mt-1 tabular-nums">
+            <div className="bg-[#1B3020] text-white rounded-md p-4">
+              <div className="text-[11px] text-[#B8C9BA]">Model Est. Yield Rate</div>
+              <div className="font-mono text-2xl font-bold text-[#D9BE77] mt-1 tabular-nums">
                 {liveYield.formattedPerUnit}
               </div>
-              <div className="text-[11px] text-[#384F3C] mt-1 tabular-nums">
+              <div className="text-[11px] text-[#D8E2D6] mt-1 tabular-nums">
                 Ideal benchmark: {liveYield.formattedOptimal}
               </div>
             </div>
 
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-4">
-              <div className="text-[11px] text-[#4A614E] font-medium">Est. Total and Scenario Delta</div>
-              <div className="font-mono text-2xl font-bold text-[#1E6B2B] mt-1 tabular-nums">
+            <div className="bg-[#F3EFE6] border border-[#E2DDD0] rounded-md p-4">
+              <div className="text-[11px] text-[#59655E]">Est. Total &amp; Scenario Delta</div>
+              <div className="font-mono text-2xl font-bold text-[#1B3020] mt-1 tabular-nums">
                 {liveYield.formattedTotal}
               </div>
-              <div className="text-[11px] text-[#384F3C] mt-1 tabular-nums">
+              <div className="text-[11px] text-[#4A5750] mt-1 tabular-nums">
                 {yieldDeltaVsIdeal === 0
                   ? 'Matches healthy scenario'
                   : `${yieldDeltaVsIdeal > 0 ? '+' : ''}${yieldDeltaVsIdeal}% vs healthy scenario`}
               </div>
             </div>
 
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-4">
-              <div className="text-[11px] text-[#4A614E] font-medium">Est. Watering and Cycle</div>
-              <div className="text-sm font-bold text-[#0D1B10] mt-1">
+            <div className="bg-[#F5F4EE] border border-[#E2DFD5] rounded-xl p-4">
+              <div className="text-[11px] text-[#59655E]">Est. Watering &amp; Cycle</div>
+              <div className="text-sm font-bold text-[#132A1E] mt-1">
                 {currentSoilOutcome.wateringScheduleLabel}
               </div>
-              <div className="text-[11px] text-[#384F3C] mt-1">
+              <div className="text-[11px] text-[#4A5750] mt-1">
                 {currentSoilOutcome.harvestShiftLabel}
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5">
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3">
-              <div className="text-[11px] text-[#4A614E]">Leaf Colour</div>
-              <div className="text-xs font-bold text-[#0D1B10] mt-0.5">
+            <div className="bg-[#FAF9F5] border border-[#E5E1D8] rounded-xl p-3">
+              <div className="text-[11px] text-[#59655E]">Leaf Colour</div>
+              <div className="text-xs font-bold text-[#132A1E] mt-0.5">
                 {currentVisualSummary.colourText}
               </div>
             </div>
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3">
-              <div className="text-[11px] text-[#4A614E]">Canopy Size</div>
-              <div className="text-xs font-bold text-[#0D1B10] mt-0.5">
+            <div className="bg-[#FAF9F5] border border-[#E5E1D8] rounded-xl p-3">
+              <div className="text-[11px] text-[#59655E]">Canopy Size</div>
+              <div className="text-xs font-bold text-[#132A1E] mt-0.5">
                 {currentVisualSummary.sizeText}
               </div>
             </div>
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3">
-              <div className="text-[11px] text-[#4A614E]">Leaf Texture</div>
-              <div className="text-xs font-bold text-[#0D1B10] mt-0.5">
+            <div className="bg-[#FAF9F5] border border-[#E5E1D8] rounded-xl p-3">
+              <div className="text-[11px] text-[#59655E]">Leaf Texture</div>
+              <div className="text-xs font-bold text-[#132A1E] mt-0.5">
                 {currentVisualSummary.textureText}
               </div>
             </div>
           </div>
 
-          <div className="text-xs text-[#2B402F] bg-[#F5F8F3] rounded-xl p-3.5 border border-[#DCE7D7] space-y-1.5">
+          <div className="text-xs text-[#3F4D45] bg-[#F5F4EE] rounded-xl p-3.5 border border-[#E5E1D8] space-y-1.5">
             <div>
-              <strong className="text-[#9A6B04]">Main limiting factor (model): </strong>
+              <strong className="text-[#132A1E]">Main limiting factor (model): </strong>
               {liveYield.mainLimiter}.
             </div>
             {soilSwitchDiff ? (
               <ul className="space-y-1 pt-1">
                 {soilSwitchDiff.changes.slice(0, 2).map((line, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <ArrowRight className="w-3.5 h-3.5 text-[#1E6B2B] shrink-0 mt-0.5" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#1F5137] shrink-0 mt-0.5" />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -871,40 +871,40 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
         </div>
 
         {/* Practical Plot Actions */}
-        <div className="lg:col-span-5 agrivision-white-card rounded-xl p-5 sm:p-6 space-y-3.5">
-          <div className="border-b border-[#DCE7D7] pb-3 flex items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-bold text-[#0D1B10]">
+        <div className="lg:col-span-5 bg-white border border-[#E2DFD5] rounded-2xl p-5 sm:p-6 space-y-3.5">
+          <div className="border-b border-[#ECE8DF] pb-3 flex items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-bold text-[#132A1E]">
               Practical Plot Care
             </h2>
             <button
               type="button"
               onClick={onOpenSetup}
-              className="text-xs font-bold text-[#1E6B2B] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#1F5137] hover:underline cursor-pointer"
             >
               My Farm Profile
             </button>
           </div>
 
-          <div className="space-y-2.5 text-xs text-[#2B402F]">
-            <div className="bg-[#F2F8F1] border border-[#CBE0C7] rounded-xl p-3.5">
-              <div className="font-bold text-[#1E6B2B]">Recommended Soil and Bed Care</div>
-              <p className="mt-1 leading-relaxed text-[#1E3323]">{currentSoilOutcome.soilFixAction}</p>
+          <div className="space-y-2.5 text-xs text-[#3F4D45]">
+            <div className="bg-[#F3F8F4] border border-[#CFE2D4] rounded-xl p-3.5">
+              <div className="font-bold text-[#132A1E]">Recommended Soil &amp; Bed Care</div>
+              <p className="mt-1 leading-relaxed">{currentSoilOutcome.soilFixAction}</p>
             </div>
 
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3.5">
-              <div className="font-bold text-[#0D1B10]">Estimated Water Requirement</div>
-              <p className="mt-1 font-mono font-bold text-[#9A6B04] tabular-nums">
+            <div className="bg-[#F5F4EE] border border-[#E2DFD5] rounded-xl p-3.5">
+              <div className="font-bold text-[#132A1E]">Estimated Water Requirement</div>
+              <p className="mt-1 font-semibold text-[#1F5137] tabular-nums">
                 {recommendations.waterEstimate.dailyLitersForFarm}
               </p>
               <p className="mt-0.5">{recommendations.waterEstimate.weeklySchedule}</p>
             </div>
 
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3.5">
-              <div className="font-bold text-[#0D1B10]">Key Action Steps</div>
+            <div className="bg-[#F5F4EE] border border-[#E2DFD5] rounded-xl p-3.5">
+              <div className="font-bold text-[#132A1E]">Key Action Steps</div>
               <ol className="mt-1.5 space-y-1">
                 {recommendations.nextSteps.slice(0, 2).map((step, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="font-mono font-bold text-[#1E6B2B]">{i + 1}.</span>
+                    <span className="font-mono font-bold text-[#1F5137]">{i + 1}.</span>
                     <span>{step}</span>
                   </li>
                 ))}
@@ -915,20 +915,20 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
       </section>
 
       {/* Section 2: Quick Soil Comparison + Optional Advanced Controls */}
-      <section className="agrivision-white-card rounded-xl p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE7D7] pb-3">
+      <section className="bg-white border border-[#E2DDD0] rounded-lg p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD0] pb-3">
           <div>
-            <h2 className="font-display text-lg font-bold text-[#0D1B10]">
+            <h2 className="font-display text-lg font-semibold text-[#1B3020]">
               Compare Soils Live in 3D
             </h2>
-            <p className="text-xs text-[#4A614E]">
+            <p className="text-xs text-[#59655E]">
               Click any soil type to see roots, plant vigor, and estimated yield update immediately.
             </p>
           </div>
           <button
             type="button"
             onClick={onResetSim}
-            className="text-xs font-bold text-[#1E6B2B] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#234729] hover:underline cursor-pointer"
           >
             Restore Initial Setup
           </button>
@@ -963,10 +963,10 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                 key={item.soilChoice}
                 type="button"
                 onClick={() => handleSwitchSoil(item.soilChoice as Exclude<UserSoilChoice, 'unknown'>)}
-                className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                className={`p-3 rounded-md border text-left transition-colors cursor-pointer flex flex-col justify-between ${
                   isSelected
-                    ? 'agrivision-btn-gradient text-white border-[#1E6B2B] shadow-sm'
-                    : 'bg-[#F7FAF5] text-[#0D1B10] border-[#D2DFCE] hover:border-[#267B33]'
+                    ? 'bg-[#1B3020] text-white border-[#1B3020]'
+                    : 'bg-[#F3EFE6] text-[#1B3020] border-[#DDD5C7] hover:border-[#234729]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
@@ -974,12 +974,12 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                   <span
                     className={`text-[10px] font-bold ${
                       isSelected
-                        ? 'text-[#F5C72E]'
+                        ? 'text-[#D9BE77]'
                         : itemVerdict.tier === 'perfect'
-                        ? 'text-[#1E6B2B]'
+                        ? 'text-[#166534]'
                         : itemVerdict.tier === 'can-grow'
                         ? 'text-[#B45309]'
-                        : 'text-[#DC2626]'
+                        : 'text-[#B91C1C]'
                     }`}
                   >
                     {itemVerdict.shortTag}
@@ -987,12 +987,12 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                 </div>
                 <div
                   className={`font-mono text-xs font-bold mt-1.5 tabular-nums ${
-                    isSelected ? 'text-white' : 'text-[#9A6B04]'
+                    isSelected ? 'text-white' : 'text-[#1B3020]'
                   }`}
                 >
                   {itemYield.formattedPerUnit}
                 </div>
-                <div className={`text-[11px] mt-0.5 ${isSelected ? 'text-white/90' : 'text-[#4A614E]'}`}>
+                <div className={`text-[11px] mt-0.5 ${isSelected ? 'text-[#C8D6C9]' : 'text-[#59655E]'}`}>
                   Roots ~{item.rootDepthCm} cm
                 </div>
               </button>
@@ -1000,33 +1000,33 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
           })}
         </div>
 
-        {/* Collapsible Advanced Environmental and Underground Controls */}
-        <div className="pt-3 border-t border-[#DCE7D7]">
+        {/* Collapsible Advanced Environmental & Underground Controls */}
+        <div className="pt-3 border-t border-[#ECE8DF]">
           <button
             type="button"
             onClick={() => setAdvancedOpen((v) => !v)}
             className="w-full flex items-center justify-between text-left cursor-pointer"
           >
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0D1B10]">
-              <SlidersHorizontal className="w-4 h-4 text-[#1E6B2B]" />
+            <div className="flex items-center gap-2 text-xs font-bold text-[#132A1E]">
+              <SlidersHorizontal className="w-4 h-4 text-[#1F5137]" />
               <span>
-                Optional Advanced Controls (Moisture, Temperature, Rain, pH, Nutrients and Soil Layers)
+                Optional Advanced Controls (Moisture, Temperature, Rain, pH, Nutrients &amp; Soil Layers)
               </span>
             </div>
             {advancedOpen ? (
-              <ChevronUp className="w-4 h-4 text-[#4A614E]" />
+              <ChevronUp className="w-4 h-4 text-[#59655E]" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-[#4A614E]" />
+              <ChevronDown className="w-4 h-4 text-[#59655E]" />
             )}
           </button>
 
           {advancedOpen && (
-            <div className="mt-4 space-y-5 pt-4 border-t border-[#DCE7D7]">
+            <div className="mt-4 space-y-5 pt-4 border-t border-[#ECE8DF]">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-semibold text-[#1E3323]">Temperature</span>
-                    <span className="font-mono tabular-nums text-[#9A6B04] font-bold">
+                    <span className="font-semibold text-[#132A1E]">Temperature</span>
+                    <span className="font-mono tabular-nums text-[#1F5137] font-bold">
                       {simState.temperatureC}°C
                     </span>
                   </div>
@@ -1043,8 +1043,8 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
 
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-semibold text-[#1E3323]">Soil Moisture</span>
-                    <span className="font-mono tabular-nums text-[#1E6B2B] font-bold">
+                    <span className="font-semibold text-[#132A1E]">Soil Moisture</span>
+                    <span className="font-mono tabular-nums text-[#1F5137] font-bold">
                       {simState.moisture}%
                     </span>
                   </div>
@@ -1060,8 +1060,8 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
 
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-semibold text-[#1E3323]">Rainfall</span>
-                    <span className="font-mono tabular-nums text-[#1E6B2B] font-bold">
+                    <span className="font-semibold text-[#132A1E]">Rainfall</span>
+                    <span className="font-mono tabular-nums text-[#1F5137] font-bold">
                       {simState.rainfall}%
                     </span>
                   </div>
@@ -1077,8 +1077,8 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
 
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-semibold text-[#1E3323]">Daily Sunlight</span>
-                    <span className="font-mono tabular-nums text-[#9A6B04] font-bold">
+                    <span className="font-semibold text-[#132A1E]">Daily Sunlight</span>
+                    <span className="font-mono tabular-nums text-[#1F5137] font-bold">
                       {simState.sunlightHours} hrs
                     </span>
                   </div>
@@ -1094,7 +1094,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#1E3323] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#132A1E] mb-1.5">
                     Watering Method
                   </label>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -1105,8 +1105,8 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                         onClick={() => onUpdateSim({ irrigation: m })}
                         className={`py-1.5 rounded text-xs font-semibold cursor-pointer ${
                           simState.irrigation === m
-                            ? 'agrivision-btn-gradient text-white'
-                            : 'bg-[#F5F8F3] border border-[#C6D5C2] text-[#1E3323]'
+                            ? 'bg-[#1B3020] text-white'
+                            : 'bg-[#F3EFE6] text-[#4A5750]'
                         }`}
                       >
                         {m}
@@ -1116,7 +1116,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#1E3323] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#1B3020] mb-1.5">
                     Land Area
                   </label>
                   <div className="flex items-stretch gap-1.5">
@@ -1128,7 +1128,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                       onChange={(e) =>
                         onUpdateFarm({ landArea: Math.max(0.1, Number(e.target.value) || 0.5) })
                       }
-                      className="w-20 px-2.5 py-1.5 bg-white border border-[#C6D5C2] rounded text-xs font-mono font-semibold text-[#0D1B10]"
+                      className="w-20 px-2.5 py-1.5 bg-[#F3EFE6] border border-[#DBD5C7] rounded text-xs font-mono font-semibold text-[#1B3020]"
                     />
                     {(['acres', 'hectares'] as AreaUnit[]).map((u) => (
                       <button
@@ -1137,8 +1137,8 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                         onClick={() => onUpdateFarm({ areaUnit: u })}
                         className={`flex-1 py-1.5 rounded text-xs font-semibold capitalize cursor-pointer ${
                           farm.areaUnit === u
-                            ? 'agrivision-btn-gradient text-white'
-                            : 'bg-[#F5F8F3] border border-[#C6D5C2] text-[#1E3323]'
+                            ? 'bg-[#1B3020] text-white'
+                            : 'bg-[#F3EFE6] text-[#4A5750]'
                         }`}
                       >
                         {u}
@@ -1148,7 +1148,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#1E3323] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#1B3020] mb-1.5">
                     Nutrient Level
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -1159,8 +1159,8 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                         onClick={() => onUpdateSim({ nutrientLevel: lvl })}
                         className={`py-1.5 rounded text-xs font-semibold capitalize cursor-pointer ${
                           simState.nutrientLevel === lvl
-                            ? 'agrivision-btn-gradient text-white'
-                            : 'bg-[#F5F8F3] border border-[#C6D5C2] text-[#1E3323]'
+                            ? 'bg-[#1B3020] text-white'
+                            : 'bg-[#F3EFE6] text-[#4A5750]'
                         }`}
                       >
                         {lvl === 'optimal' ? 'Balanced' : lvl}
@@ -1171,8 +1171,8 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
 
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-semibold text-[#1E3323]">Soil pH</span>
-                    <span className="font-mono tabular-nums text-[#9A6B04] font-bold">
+                    <span className="font-semibold text-[#1B3020]">Soil pH</span>
+                    <span className="font-mono tabular-nums text-[#234729] font-bold">
                       pH {simState.soilPh.toFixed(1)}
                     </span>
                   </div>
@@ -1188,11 +1188,11 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#DCE7D7] flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-3 border-t border-[#E2DDD0] flex flex-wrap items-center justify-between gap-4">
                 <div className="flex-1 min-w-[220px] max-w-sm">
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="font-semibold text-[#1E3323]">Separate Underground Soil Layers</span>
-                    <span className="font-mono tabular-nums font-bold text-[#1E6B2B]">
+                    <span className="font-semibold text-[#1B3020]">Separate Underground Soil Layers</span>
+                    <span className="font-mono tabular-nums text-[#234729]">
                       {Math.round(simState.explodedAmount * 100)}%
                     </span>
                   </div>
@@ -1211,9 +1211,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     type="button"
                     onClick={() => onUpdateSim({ showRoots: !simState.showRoots })}
                     className={`px-3 py-1.5 rounded text-xs font-semibold cursor-pointer ${
-                      simState.showRoots
-                        ? 'agrivision-btn-gradient text-white'
-                        : 'bg-[#F5F8F3] border border-[#C6D5C2] text-[#1E3323]'
+                      simState.showRoots ? 'bg-[#1B3020] text-white' : 'bg-[#F3EFE6] text-[#4A5750]'
                     }`}
                   >
                     Roots: {simState.showRoots ? 'On' : 'Off'}
@@ -1222,9 +1220,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     type="button"
                     onClick={() => onUpdateSim({ showWaterFlow: !simState.showWaterFlow })}
                     className={`px-3 py-1.5 rounded text-xs font-semibold cursor-pointer ${
-                      simState.showWaterFlow
-                        ? 'agrivision-btn-gradient text-white'
-                        : 'bg-[#F5F8F3] border border-[#C6D5C2] text-[#1E3323]'
+                      simState.showWaterFlow ? 'bg-[#1B3020] text-white' : 'bg-[#F3EFE6] text-[#4A5750]'
                     }`}
                   >
                     Water Flow: {simState.showWaterFlow ? 'On' : 'Off'}
@@ -1233,9 +1229,7 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
                     type="button"
                     onClick={() => onUpdateSim({ showNutrients: !simState.showNutrients })}
                     className={`px-3 py-1.5 rounded text-xs font-semibold cursor-pointer ${
-                      simState.showNutrients
-                        ? 'agrivision-btn-gradient text-white'
-                        : 'bg-[#F5F8F3] border border-[#C6D5C2] text-[#1E3323]'
+                      simState.showNutrients ? 'bg-[#1B3020] text-white' : 'bg-[#F3EFE6] text-[#4A5750]'
                     }`}
                   >
                     Nutrients: {simState.showNutrients ? 'On' : 'Off'}
@@ -1252,124 +1246,117 @@ export const FarmSimulatorPage: React.FC<FarmSimulatorPageProps> = ({
         <button
           type="button"
           onClick={() => setWaterChartOpen((v) => !v)}
-          className="agrivision-white-interactive-card flex items-center justify-between rounded-xl px-5 py-4 text-left cursor-pointer"
+          className="flex items-center justify-between bg-white border border-[#E2DDD0] hover:border-[#234729] rounded-lg px-5 py-4 text-left transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-3">
-            <Droplets className="w-5 h-5 text-[#1E6B2B] shrink-0" />
+            <Droplets className="w-5 h-5 text-[#234729] shrink-0" />
             <div>
-              <div className="text-sm font-bold text-[#0D1B10]">
-                Optional: 30-Day Water and Drip Estimate
+              <div className="text-sm font-semibold text-[#1B3020]">
+                Optional: 30-Day Water &amp; Drip Estimate
               </div>
-              <div className="text-xs text-[#4A614E]">
-                Model comparison of soil moisture and water saved
+              <div className="text-xs text-[#59655E]">
+                Model comparison of soil moisture &amp; water saved
               </div>
             </div>
           </div>
           {waterChartOpen ? (
-            <ChevronUp className="w-4 h-4 text-[#4A614E]" />
+            <ChevronUp className="w-4 h-4 text-[#59655E]" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-[#4A614E]" />
+            <ChevronDown className="w-4 h-4 text-[#59655E]" />
           )}
         </button>
 
         <button
           type="button"
           onClick={() => setPlotGridOpen((v) => !v)}
-          className="agrivision-white-interactive-card flex items-center justify-between rounded-xl px-5 py-4 text-left cursor-pointer"
+          className="flex items-center justify-between bg-white border border-[#E2DDD0] hover:border-[#234729] rounded-lg px-5 py-4 text-left transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-3">
-            <Grid className="w-5 h-5 text-[#9A6B04] shrink-0" />
+            <Grid className="w-5 h-5 text-[#234729] shrink-0" />
             <div>
-              <div className="text-sm font-bold text-[#0D1B10]">
+              <div className="text-sm font-semibold text-[#1B3020]">
                 Optional: Mix Crops on 3D Field Grid
               </div>
-              <div className="text-xs text-[#4A614E]">
+              <div className="text-xs text-[#59655E]">
                 Place multiple crops/trees in the 4×4 virtual layout
               </div>
             </div>
           </div>
           {plotGridOpen ? (
-            <ChevronUp className="w-4 h-4 text-[#4A614E]" />
+            <ChevronUp className="w-4 h-4 text-[#59655E]" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-[#4A614E]" />
+            <ChevronDown className="w-4 h-4 text-[#59655E]" />
           )}
         </button>
       </div>
 
       {waterChartOpen && sim30Day && (
-        <div className="agrivision-white-card rounded-xl p-5 space-y-4">
-          <div className="text-[11px] font-semibold text-[#4A614E]">
+        <div className="bg-white border border-[#E2DFD5] rounded-2xl p-5 space-y-4">
+          <div className="text-[11px] font-semibold text-[#59655E]">
             Model-Generated 30-Day Estimate (Simplified Moisture Balance)
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3">
-              <div className="text-[#4A614E]">30-Day Water ({simState.irrigation})</div>
-              <div className="font-mono text-base font-bold text-[#0D1B10] mt-0.5 tabular-nums">
+            <div className="bg-[#F5F4EE] rounded-xl p-3">
+              <div className="text-[#59655E]">30-Day Water ({simState.irrigation})</div>
+              <div className="font-mono text-base font-bold text-[#132A1E] mt-0.5 tabular-nums">
                 {simState.irrigation === 'Rainfed' ? '0 L (Rain)' : `${sim30Day.totalWaterLiters.toLocaleString()} L`}
               </div>
             </div>
-            <div className="bg-[#F2F8F1] border border-[#CBE0C7] rounded-xl p-3">
-              <div className="text-[#4A614E]">With Drip</div>
-              <div className="font-mono text-base font-bold text-[#1E6B2B] mt-0.5 tabular-nums">
+            <div className="bg-[#F3F8F4] rounded-xl p-3">
+              <div className="text-[#59655E]">With Drip</div>
+              <div className="font-mono text-base font-bold text-[#1F5137] mt-0.5 tabular-nums">
                 {sim30Day.dripWaterLiters.toLocaleString()} L
               </div>
             </div>
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3">
-              <div className="text-[#4A614E]">Est. Stress Days</div>
-              <div className="font-mono text-base font-bold text-[#9A6B04] mt-0.5 tabular-nums">
+            <div className="bg-[#F5F4EE] rounded-xl p-3">
+              <div className="text-[#59655E]">Est. Stress Days</div>
+              <div className="font-mono text-base font-bold text-[#132A1E] mt-0.5 tabular-nums">
                 {sim30Day.stressDays}d vs {sim30Day.dripStressDays}d (Drip)
               </div>
             </div>
-            <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3">
-              <div className="text-[#4A614E]">Est. 30-Day Growth</div>
-              <div className="font-mono text-base font-bold text-[#0D1B10] mt-0.5 tabular-nums">
+            <div className="bg-[#F5F4EE] rounded-xl p-3">
+              <div className="text-[#59655E]">Est. 30-Day Growth</div>
+              <div className="font-mono text-base font-bold text-[#132A1E] mt-0.5 tabular-nums">
                 {sim30Day.projectedBiomassPct}% ({sim30Day.dripBiomassPct}% Drip)
               </div>
             </div>
           </div>
 
-          <div className="h-[220px] w-full bg-[#FAFDF9] border border-[#DCE7D7] rounded-xl p-3">
+          <div className="h-[220px] w-full bg-[#FAF9F6] border border-[#ECE8DF] rounded-xl p-3">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={sim30Day.dailySeries} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#DCE7D7" />
-                <XAxis dataKey="dayLabel" tick={{ fontSize: 11, fill: '#384F3C' }} interval={4} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#384F3C' }} unit="%" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    borderColor: '#C6D5C2',
-                    color: '#0D1B10',
-                    borderRadius: '8px',
-                  }}
-                />
-                <Legend wrapperStyle={{ fontSize: '12px', color: '#0D1B10' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E1D8" />
+                <XAxis dataKey="dayLabel" tick={{ fontSize: 11, fill: '#59655E' }} interval={4} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#59655E' }} unit="%" />
+                <Tooltip />
+                <Legend wrapperStyle={{ fontSize: '12px' }} />
                 <Area
                   type="monotone"
                   dataKey="moisturePct"
                   name={`Moisture (${simState.irrigation}) %`}
-                  stroke="#C89614"
-                  fill="#F5C72E"
-                  fillOpacity={0.22}
+                  stroke="#2563EB"
+                  fill="#93C5FD"
+                  fillOpacity={0.25}
                   strokeWidth={2}
                 />
                 <Area
                   type="monotone"
                   dataKey="dripMoisturePct"
                   name="Moisture (Drip) %"
-                  stroke="#1E6B2B"
-                  fill="#5EAD34"
-                  fillOpacity={0.25}
+                  stroke="#1F5137"
+                  fill="#74C69D"
+                  fillOpacity={0.22}
                   strokeWidth={2}
                 />
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <div className="text-xs text-[#2B402F]">{sim30Day.takeaway}</div>
+          <div className="text-xs text-[#3F4D45]">{sim30Day.takeaway}</div>
         </div>
       )}
 
       {plotGridOpen && (
-        <div className="agrivision-white-card rounded-xl p-5">
+        <div className="bg-white border border-[#E2DFD5] rounded-2xl p-5">
           <VirtualLandGrid
             primaryCropId={farm.primaryCropId}
             placedZones={simState.placedZones}

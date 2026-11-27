@@ -557,19 +557,18 @@ export function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9F4] text-[#132217] agrivision-mesh-bg">
-      {/* Crisp White 3-Zone Header Bar */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#DCE7D7]">
-        <div className="h-[3px] w-full agrivision-accent-bar" />
+    <div className="min-h-screen flex flex-col bg-[#FAF8F2] text-[#1C281E]">
+      {/* Clean Editorial 3-Zone Header Bar */}
+      <header className="sticky top-0 z-40 bg-white border-b border-[#E2DDD0]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigateTo('home')}
-            className="flex items-center gap-2.5 text-left shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#267B33]"
+            className="flex items-center gap-2.5 text-left shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#234729]"
           >
-            <BhumiLogo size={36} variant="light" />
-            <span className="font-display font-bold text-lg tracking-tight text-[#132217] whitespace-nowrap shrink-0">
+            <BhumiLogo size={38} variant="light" />
+            <span className="font-display font-bold text-lg tracking-tight text-[#1B3020] whitespace-nowrap shrink-0">
               AgriVision
             </span>
           </button>
@@ -583,10 +582,10 @@ export function App() {
                   key={item.id}
                   type="button"
                   onClick={() => navigateTo(item.id)}
-                  className={`py-5 text-sm font-semibold border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#267B33] ${
+                  className={`py-5 text-sm font-semibold border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#234729] ${
                     isActive
-                      ? 'border-[#267B33] text-[#1E6B2B]'
-                      : 'border-transparent text-[#384F3C] hover:text-[#132217] hover:border-[#A6CE39]'
+                      ? 'border-[#234729] text-[#1B3020]'
+                      : 'border-transparent text-[#53624E] hover:text-[#1B3020] hover:border-[#C89D3C]'
                   }`}
                 >
                   {item.label}
@@ -600,7 +599,7 @@ export function App() {
             <button
               type="button"
               onClick={() => navigateTo(activeNav === 'simulator' ? 'my-farm' : 'simulator')}
-              className="hidden sm:inline-flex items-center px-4 py-2 rounded-lg agrivision-btn-gradient text-white text-xs font-semibold shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden sm:inline-flex items-center px-4 py-2 rounded-md bg-[#234729] hover:bg-[#1B3020] text-[#FAF8F2] text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {activeNav === 'simulator' ? t.nav.myFarm : t.home.openSimulator}
             </button>
@@ -608,7 +607,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-2 rounded-lg text-[#132217] hover:bg-[#EFF4EC] cursor-pointer"
+              className="lg:hidden p-2 rounded-md text-[#1B3020] hover:bg-[#F3EFE6] cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -618,7 +617,7 @@ export function App() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#DCE7D7] bg-white px-4 py-3 space-y-1">
+          <div className="lg:hidden border-t border-[#E2DDD0] bg-white px-4 py-3 space-y-1">
             {navItems.map((item) => {
               const isActive = activeNav === item.id;
               return (
@@ -626,10 +625,10 @@ export function App() {
                   key={item.id}
                   type="button"
                   onClick={() => navigateTo(item.id)}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-150 cursor-pointer ${
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-semibold transition-colors duration-150 cursor-pointer ${
                     isActive
-                      ? 'agrivision-btn-gradient text-white'
-                      : 'text-[#384F3C] hover:bg-[#F4F8F1] hover:text-[#132217]'
+                      ? 'bg-[#F3EFE6] text-[#1B3020]'
+                      : 'text-[#53624E] hover:bg-[#FAF8F2] hover:text-[#1B3020]'
                   }`}
                 >
                   {item.label}
@@ -641,7 +640,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main key={activeNav} className="flex-1 w-full agrivision-panel-enter">
+      <main className="flex-1 w-full">
         {activeNav === 'home' && (
           <HomePage
             farm={farm}
@@ -735,32 +734,31 @@ export function App() {
         )}
       </main>
 
-      {/* Clean Light Footer */}
-      <footer className="bg-white text-[#132217] border-t border-[#DCE7D7]">
-        <div className="h-[3px] w-full agrivision-accent-bar" />
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+      {/* Editorial Website Footer */}
+      <footer className="bg-[#1B3020] text-[#E6E1D5] border-t border-[#2B4631]">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-2.5">
-              <BhumiLogo size={36} variant="light" />
-              <span className="font-display font-bold text-lg text-[#132217]">AgriVision</span>
+              <BhumiLogo size={36} variant="dark" />
+              <span className="font-display font-bold text-lg text-white">AgriVision</span>
             </div>
-            <p className="text-xs text-[#384F3C] leading-relaxed max-w-sm">
+            <p className="text-xs text-[#C8D1C4] leading-relaxed max-w-sm">
               Practical farm management, crop calendars, 3D soil-root exploration, leaf health photo screening, and farming guidance built for everyday field planning.
             </p>
-            <p className="text-[11px] text-[#4A614E]">
+            <p className="text-[11px] text-[#A4B2A0]">
               Simulation values and AI photo checks are decision-support aids—always confirm soil NPK and treatment dosages with your local Krishi Vigyan Kendra (KVK).
             </p>
           </div>
 
-          <div className="md:col-span-4 space-y-3">
-            <div className="text-xs font-bold text-[#1E6B2B]">Platform Sections</div>
-            <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs">
+          <div className="md:col-span-4 space-y-2.5">
+            <div className="text-xs font-semibold text-[#D9BE77]">Platform Sections</div>
+            <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => navigateTo(item.id)}
-                  className="text-left text-[#384F3C] hover:text-[#1E6B2B] font-medium transition-colors cursor-pointer"
+                  className="text-left text-[#DCE2D7] hover:text-white hover:underline cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -768,32 +766,32 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setCropLibraryOpen(true)}
-                className="text-left text-[#384F3C] hover:text-[#1E6B2B] font-medium transition-colors cursor-pointer"
+                className="text-left text-[#DCE2D7] hover:text-white hover:underline cursor-pointer"
               >
                 Crop Library
               </button>
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <div className="text-xs font-bold text-[#1E6B2B]">Language</div>
+          <div className="md:col-span-3 space-y-2.5">
+            <div className="text-xs font-semibold text-[#D9BE77]">Language</div>
             <div className="flex flex-wrap gap-1.5">
               {(['en', 'hi', 'mr'] as AppLanguage[]).map((lang) => (
                 <button
                   key={lang}
                   type="button"
                   onClick={() => setLanguage(lang)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150 cursor-pointer ${
                     language === lang
-                      ? 'agrivision-btn-gradient text-white shadow-sm'
-                      : 'bg-[#F5F8F3] border border-[#C6D5C2] text-[#1E3323] hover:border-[#267B33]'
+                      ? 'bg-[#C89D3C] text-[#142217]'
+                      : 'bg-[#26412C] text-[#E6E1D5] hover:bg-[#315238]'
                   }`}
                 >
                   {LANGUAGE_LABELS[lang]}
                 </button>
               ))}
             </div>
-            <div className="text-[11px] text-[#4A614E] pt-1">
+            <div className="text-[11px] text-[#A4B2A0] pt-1">
               Weather: {weather.sourceLabel}
             </div>
           </div>

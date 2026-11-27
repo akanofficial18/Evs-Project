@@ -81,24 +81,24 @@ export const VirtualLandGrid: React.FC<VirtualLandGridProps> = ({
       {/* Palette header + filter */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold text-[#0D1B10]">
-            Drag and Drop Crops or Trees onto Your Virtual Land
+          <h3 className="text-sm font-semibold text-[#132A1E]">
+            Drag & Drop Crops or Trees onto Your Virtual Land
           </h3>
-          <p className="text-xs text-[#4A614E]">
+          <p className="text-xs text-[#59655E]">
             Drag any plant onto a plot square below (or click a plant, then click a square). Default spacing is applied automatically.
           </p>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#F2F6F0] border border-[#D2DFCE] p-1 rounded-lg">
+        <div className="flex items-center gap-1 bg-[#F2EFE8] p-1 rounded-lg">
           {(['All', 'Crop', 'Vegetable', 'Tree'] as const).map((k) => (
             <button
               key={k}
               type="button"
               onClick={() => setKindFilter(k)}
-              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 kindFilter === k
-                  ? 'agrivision-btn-gradient text-white'
-                  : 'text-[#384F3C] hover:text-[#0D1B10]'
+                  ? 'bg-[#132A1E] text-white'
+                  : 'text-[#4A5750] hover:text-[#132A1E]'
               }`}
             >
               {k === 'All' ? 'All' : `${k}s`}
@@ -128,19 +128,19 @@ export const VirtualLandGrid: React.FC<VirtualLandGridProps> = ({
                 setActiveBrushCropId(crop.id);
               }}
               onClick={() => setActiveBrushCropId(crop.id)}
-              className={`shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition-all cursor-grab active:cursor-grabbing ${
+              className={`shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition-colors cursor-grab active:cursor-grabbing ${
                 isBrush
-                  ? 'agrivision-btn-gradient text-white border-[#1E6B2B]'
-                  : 'bg-white text-[#0D1B10] border-[#C6D5C2] hover:border-[#267B33]'
+                  ? 'bg-[#1F5137] text-white border-[#1F5137]'
+                  : 'bg-white text-[#18221D] border-[#DDD8CC] hover:border-[#1F5137]/50'
               }`}
             >
-              <GripVertical className={`w-3.5 h-3.5 shrink-0 ${isBrush ? 'text-[#F5C72E]' : 'text-[#6B7F6E]'}`} />
-              <Icon className={`w-4 h-4 shrink-0 ${isBrush ? 'text-[#F5C72E]' : 'text-[#1E6B2B]'}`} />
+              <GripVertical className={`w-3.5 h-3.5 shrink-0 ${isBrush ? 'text-[#A3C9A8]' : 'text-[#8B968F]'}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${isBrush ? 'text-[#A3C9A8]' : 'text-[#1F5137]'}`} />
               <div className="min-w-0">
                 <div className="text-xs font-semibold whitespace-nowrap">
                   {crop.varietyName.split(' (')[0]}
                 </div>
-                <div className={`text-[11px] whitespace-nowrap ${isBrush ? 'text-white/90' : 'text-[#4A614E]'}`}>
+                <div className={`text-[11px] whitespace-nowrap ${isBrush ? 'text-[#CBE4D1]' : 'text-[#59655E]'}`}>
                   {crop.plantKind} · {crop.spacingLabel}
                 </div>
               </div>
@@ -150,16 +150,16 @@ export const VirtualLandGrid: React.FC<VirtualLandGridProps> = ({
       </div>
 
       {/* 4x4 Interactive Virtual Land Grid */}
-      <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-3 sm:p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs text-[#384F3C]">
+      <div className="bg-[#EFECE3] border border-[#DDD8CC] rounded-2xl p-3 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs text-[#4A5750]">
           <span>
-            <strong className="text-[#0D1B10]">Virtual Land Plot</strong> · {landAreaLabel} · {soilLabel}
+            <strong className="text-[#132A1E]">Virtual Land Plot</strong> · {landAreaLabel} · {soilLabel}
           </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleFillAll}
-              className="px-2.5 py-1 rounded-md bg-white border border-[#C6D5C2] hover:border-[#267B33] text-[#0D1B10] text-xs font-semibold cursor-pointer"
+              className="px-2.5 py-1 rounded-md bg-white border border-[#D4CFC2] hover:border-[#1F5137] text-[#132A1E] text-xs font-medium cursor-pointer"
             >
               Fill All with {CROP_BY_ID[activeBrushCropId]?.varietyName.split(' (')[0]}
             </button>
@@ -167,7 +167,7 @@ export const VirtualLandGrid: React.FC<VirtualLandGridProps> = ({
               <button
                 type="button"
                 onClick={handleResetLayout}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#C6D5C2] hover:border-[#267B33] text-[#1E3323] text-xs font-medium cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#D4CFC2] hover:border-[#1F5137] text-[#4A5750] text-xs font-medium cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset
@@ -202,23 +202,23 @@ export const VirtualLandGrid: React.FC<VirtualLandGridProps> = ({
                 onDrop={(e) => handleDropOnZone(e, zoneIdx)}
                 className={`group rounded-xl p-2.5 border text-left transition-all cursor-pointer min-h-[70px] flex flex-col justify-between ${
                   isOver
-                    ? 'bg-[#FFFBEB] border-[#F59E0B] ring-2 ring-[#F5C72E]/40'
+                    ? 'bg-[#D7EBDC] border-[#1F5137] ring-2 ring-[#1F5137]/30'
                     : crop.plantKind === 'Tree'
-                    ? 'bg-[#ECFDF5] border-[#6EE7B7] hover:border-[#1E6B2B]'
+                    ? 'bg-[#E3EFE6] border-[#96BFA2] hover:border-[#1F5137]'
                     : isCustom
-                    ? 'bg-[#F0FDF4] border-[#5EAD34]'
-                    : 'bg-white border-[#D2DFCE] hover:border-[#267B33]'
+                    ? 'bg-white border-[#1F5137]/60'
+                    : 'bg-[#F8F7F3] border-[#DDD8CC] hover:border-[#1F5137]/50'
                 }`}
               >
-                <div className="flex items-center justify-between gap-1 text-[11px] text-[#4A614E]">
+                <div className="flex items-center justify-between gap-1 text-[11px] text-[#59655E]">
                   <span>Zone {zoneIdx + 1}</span>
-                  <Icon className="w-3.5 h-3.5 text-[#1E6B2B]" />
+                  <Icon className="w-3.5 h-3.5 text-[#1F5137]" />
                 </div>
                 <div className="mt-1">
-                  <div className="text-xs font-bold text-[#0D1B10] truncate">
+                  <div className="text-xs font-semibold text-[#132A1E] truncate">
                     {crop.varietyName.split(' (')[0]}
                   </div>
-                  <div className="text-[11px] text-[#4A614E] truncate">
+                  <div className="text-[11px] text-[#59655E] truncate">
                     {crop.spacingLabel}
                   </div>
                 </div>
@@ -228,9 +228,9 @@ export const VirtualLandGrid: React.FC<VirtualLandGridProps> = ({
         </div>
 
         {/* Summary of planted items */}
-        <div className="mt-3 text-xs text-[#4A614E]">
+        <div className="mt-3 text-xs text-[#4A5750]">
           Currently on your virtual land:{' '}
-          <span className="font-bold text-[#1E6B2B]">
+          <span className="font-medium text-[#132A1E]">
             {uniqueCropIds.map((id) => CROP_BY_ID[id]?.varietyName.split(' (')[0]).join(' + ')}
           </span>
         </div>

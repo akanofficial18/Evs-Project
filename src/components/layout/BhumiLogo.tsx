@@ -19,8 +19,8 @@ export const BhumiLogo: React.FC<BhumiLogoProps> = ({
   return (
     <span
       style={containerStyle}
-      className={`inline-flex items-center justify-center shrink-0 overflow-hidden bg-white rounded-lg p-0.5 shadow-sm ring-1 ring-[#A6CE39]/30 ${
-        variant === 'dark' ? '' : ''
+      className={`inline-flex items-center justify-center shrink-0 overflow-hidden ${
+        variant === 'dark' ? 'bg-white rounded-md p-0.5' : ''
       } ${className}`}
     >
       <img

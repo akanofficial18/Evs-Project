@@ -75,7 +75,7 @@ const TRANSLATIONS: Record<AppLanguage, UiStrings> = {
       healthAlertTitle: 'Crop Health Notice',
     },
     myFarm: {
-      heading: 'My Farm Profile and Crop Calendar',
+      heading: 'My Farm Profile & Crop Calendar',
       saveButton: 'Save Farm Profile',
       browseLibrary: 'Browse Crop Library',
       calendarTitle: 'Crop Calendar & Reminders',

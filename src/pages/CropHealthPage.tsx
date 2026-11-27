@@ -171,57 +171,54 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
 
   const confidenceBadgeClass = (level: string) => {
     const l = level.toLowerCase();
-    if (l.includes('high')) return 'bg-[#ECFDF5] border border-[#6EE7B7] text-[#065F46]';
-    if (l.includes('moderate')) return 'bg-[#FFFBEB] border border-[#FCD34D] text-[#92400E]';
-    return 'bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B]';
+    if (l.includes('high')) return 'bg-[#DCFCE7] text-[#166534]';
+    if (l.includes('moderate')) return 'bg-[#FEF3C7] text-[#92400E]';
+    return 'bg-[#FEE2E2] text-[#991B1B]';
   };
 
   return (
     <div className="space-y-6 pb-8">
       {/* Header Banner */}
-      <section className="agrivision-hero-gradient text-[#132217] rounded-xl border border-[#DCE7D7] overflow-hidden shadow-sm">
-        <div className="h-[3px] w-full agrivision-accent-bar" />
-        <div className="p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="text-xs font-bold tracking-wide text-[#9A6B04]">
-              Photo Screening · Preliminary Aid Only
-            </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#132217] mt-1.5">
-              {t.cropHealth.heading}
-            </h1>
-            <p className="text-sm text-[#384F3C] mt-1.5 max-w-2xl leading-relaxed">
-              Upload or snap a close-up photo of spotted, curled, or yellowing leaves. We compare symptoms against your selected crop, soil, and weather to suggest safe preventive steps.
-            </p>
+      <section className="bg-[#1B3020] text-white rounded-lg border border-[#2C4731] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#D9BE77]">
+            Photo Screening · Preliminary Aid Only
           </div>
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white mt-1.5">
+            {t.cropHealth.heading}
+          </h1>
+          <p className="text-sm text-[#D8E2D6] mt-1.5 max-w-2xl leading-relaxed">
+            Upload or snap a close-up photo of spotted, curled, or yellowing leaves. We compare symptoms against your selected crop, soil, and weather to suggest safe preventive steps.
+          </p>
+        </div>
 
-          <div className="bg-white border border-[#DCE7D7] rounded-lg px-4 py-2.5 text-xs shadow-xs">
-            <div className="text-[#4A614E]">Active Crop on Farm</div>
-            <div className="font-bold text-[#132217] mt-0.5">
-              {activeCrop.varietyName.split(' (')[0]}
-            </div>
-            <div className="text-[#1E6B2B] font-semibold mt-0.5">{activeSoilLabel}</div>
+        <div className="bg-[#234729]/70 border border-white/15 rounded-md px-4 py-2.5 text-xs">
+          <div className="text-[#B8C9BA]">Active Crop on Farm</div>
+          <div className="font-semibold text-white mt-0.5">
+            {activeCrop.varietyName.split(' (')[0]}
           </div>
+          <div className="text-[#D9BE77] mt-0.5">{activeSoilLabel}</div>
         </div>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Upload and Context Panel (Crisp White Card) */}
-        <section className="lg:col-span-5 agrivision-white-card rounded-xl p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2 border-b border-[#DCE7D7] pb-3">
-            <h2 className="font-display text-lg font-bold text-[#0D1B10]">
-              1. Photo and Crop Details
+        {/* Upload & Context Panel */}
+        <section className="lg:col-span-5 bg-white border border-[#E2DDD0] rounded-lg p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E2DDD0] pb-3">
+            <h2 className="font-display text-lg font-semibold text-[#1B3020]">
+              1. Photo &amp; Crop Details
             </h2>
-            <span className="text-xs font-medium text-[#4A614E]">JPG / PNG / WEBP</span>
+            <span className="text-xs text-[#59655E]">JPG / PNG / WEBP</span>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#1E3323] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1B3020] mb-1.5">
               Crop Being Checked (auto-filled from My Farm)
             </label>
             <select
               value={selectedCropId}
               onChange={(e) => setSelectedCropId(e.target.value)}
-              className="agrivision-light-select w-full bg-white border border-[#C6D5C2] rounded-lg px-3 py-2 text-sm text-[#0D1B10] focus:outline-none focus:border-[#267B33]"
+              className="w-full bg-[#F3EFE6] border border-[#DBD5C7] rounded-md px-3 py-2 text-sm text-[#1B3020] focus:outline-none focus:border-[#234729]"
             >
               {INDIAN_CROPS.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -231,7 +228,7 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
             </select>
           </div>
 
-          {/* Drag and Drop + Preview Box */}
+          {/* Drag & Drop + Preview Box */}
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -243,15 +240,15 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
               setDragActive(false);
               handleFilePicked(e.dataTransfer.files?.[0]);
             }}
-            className={`border-2 border-dashed rounded-xl p-4 text-center transition-all ${
+            className={`border-2 border-dashed rounded-lg p-4 text-center transition-colors ${
               dragActive
-                ? 'border-[#267B33] bg-[#EAF5E8]'
-                : 'border-[#9AB895] bg-[#F5F8F3] hover:border-[#267B33]'
+                ? 'border-[#234729] bg-[#F2F7F3]'
+                : 'border-[#D5D0C3] bg-[#FAF8F2]'
             }`}
           >
             {previewUrl ? (
               <div className="space-y-3">
-                <div className="relative rounded-lg overflow-hidden bg-[#EFF4EC] border border-[#DCE7D7] max-h-64 flex items-center justify-center">
+                <div className="relative rounded-md overflow-hidden bg-[#1B3020] max-h-64 flex items-center justify-center">
                   <img
                     src={previewUrl}
                     alt="Uploaded crop symptom preview"
@@ -260,25 +257,25 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
                   <button
                     type="button"
                     onClick={clearPhoto}
-                    className="absolute top-2 right-2 p-1.5 rounded-md bg-black/80 text-white hover:bg-black cursor-pointer"
+                    className="absolute top-2 right-2 p-1.5 rounded-md bg-black/75 text-white hover:bg-black cursor-pointer"
                     aria-label="Remove photo"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
-                <div className="text-xs text-[#4A614E]">
+                <div className="text-xs text-[#4A5750]">
                   Make sure leaves or spots are clearly in focus before analyzing.
                 </div>
               </div>
             ) : (
               <div className="py-6 space-y-3">
-                <Upload className="w-8 h-8 text-[#1E6B2B] mx-auto" />
+                <Upload className="w-8 h-8 text-[#1F5137] mx-auto" />
                 <div>
-                  <div className="text-sm font-bold text-[#0D1B10]">
+                  <div className="text-sm font-semibold text-[#132A1E]">
                     {t.cropHealth.uploadPrompt}
                   </div>
-                  <p className="text-xs text-[#4A614E] mt-1">
-                    Drag and drop a photo here, choose a file, or use your phone camera in bright daylight.
+                  <p className="text-xs text-[#59655E] mt-1">
+                    Drag &amp; drop a photo here, choose a file, or use your phone camera in bright daylight.
                   </p>
                 </div>
               </div>
@@ -304,24 +301,24 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#C6D5C2] hover:border-[#267B33] text-xs font-semibold text-[#0D1B10] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#D4CFC2] hover:border-[#1F5137] text-xs font-semibold text-[#132A1E] cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5 text-[#1E6B2B]" />
+                <Upload className="w-3.5 h-3.5 text-[#1F5137]" />
                 Choose Photo
               </button>
               <button
                 type="button"
                 onClick={() => cameraInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#C6D5C2] hover:border-[#267B33] text-xs font-semibold text-[#0D1B10] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#D4CFC2] hover:border-[#1F5137] text-xs font-semibold text-[#132A1E] cursor-pointer"
               >
-                <Camera className="w-3.5 h-3.5 text-[#9A6B04]" />
+                <Camera className="w-3.5 h-3.5 text-[#1F5137]" />
                 Use Camera
               </button>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#1E3323] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1B3020] mb-1.5">
               Optional Notes (since when, spreading fast, insects seen?)
             </label>
             <textarea
@@ -329,12 +326,12 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
               value={farmerNotes}
               onChange={(e) => setFarmerNotes(e.target.value)}
               placeholder="e.g., Yellow spots started 3 days ago on lower leaves after rain..."
-              className="w-full bg-white border border-[#C6D5C2] rounded-lg px-3 py-2 text-sm text-[#0D1B10] placeholder:text-[#6B7F6E] focus:outline-none focus:border-[#267B33]"
+              className="w-full bg-[#F3EFE6] border border-[#DBD5C7] rounded-md px-3 py-2 text-sm text-[#1B3020] focus:outline-none focus:border-[#234729]"
             />
           </div>
 
           {errorMsg && (
-            <div className="bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B] rounded-lg p-3 text-xs flex items-start gap-2">
+            <div className="bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] rounded-md p-3 text-xs flex items-start gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
@@ -344,7 +341,7 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
             type="button"
             onClick={handleAnalyze}
             disabled={analyzing || !imageBase64}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg agrivision-btn-gradient disabled:opacity-50 text-white text-sm font-semibold cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#1B3020] hover:bg-[#234729] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
           >
             {analyzing ? (
               <>
@@ -353,68 +350,68 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
               </>
             ) : (
               <>
-                <ScanSearch className="w-4 h-4 text-[#F5C72E]" />
+                <ScanSearch className="w-4 h-4 text-[#D9BE77]" />
                 {t.cropHealth.analyzeBtn}
               </>
             )}
           </button>
         </section>
 
-        {/* Screening Result Panel (Crisp White Card) */}
+        {/* Screening Result Panel */}
         <section className="lg:col-span-7 space-y-4">
           {!latestAnalysis ? (
-            <div className="agrivision-white-card rounded-xl p-6 sm:p-8 space-y-4">
-              <h2 className="font-display text-lg font-bold text-[#0D1B10]">
+            <div className="bg-white border border-[#E2DDD0] rounded-lg p-6 sm:p-8 space-y-4">
+              <h2 className="font-display text-lg font-semibold text-[#1B3020]">
                 How to Take a Useful Leaf / Crop Photo
               </h2>
-              <ul className="space-y-3 text-sm text-[#2B402F]">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E6B2B] shrink-0 mt-0.5" />
+              <ul className="space-y-2.5 text-sm text-[#3F4D45]">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#234729] shrink-0 mt-0.5" />
                   <span>Hold your camera 15–25 cm away from one affected leaf, stem, or pod in daylight.</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E6B2B] shrink-0 mt-0.5" />
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#234729] shrink-0 mt-0.5" />
                   <span>Avoid strong shadows or blurry motion—tap the leaf on your screen to focus first.</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E6B2B] shrink-0 mt-0.5" />
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#234729] shrink-0 mt-0.5" />
                   <span>If you see aphids or whiteflies under leaves, take a close-up of the underside too.</span>
                 </li>
               </ul>
 
-              <div className="bg-[#FFFBEB] border border-[#FCD34D] rounded-lg p-4 text-xs text-[#78350F]">
-                <strong className="text-[#92400E]">Honest Safety Notice:</strong> AI photo analysis is a preliminary screening aid—not a guaranteed diagnosis. Always verify before spraying chemical pesticides or mixing inputs.
+              <div className="bg-[#FAF8F2] border border-[#E2DDD0] rounded-md p-4 text-xs text-[#4A5750]">
+                <strong className="text-[#1B3020]">Honest Safety Notice:</strong> AI photo analysis is a preliminary screening aid—not a guaranteed diagnosis. Always verify before spraying chemical pesticides or mixing inputs.
               </div>
             </div>
           ) : !latestAnalysis.imageClear ? (
-            <div className="bg-[#FFFBEB] border border-[#F59E0B] rounded-xl p-6 space-y-3">
-              <div className="flex items-center gap-2 text-[#92400E] font-bold text-sm">
+            <div className="bg-white border border-[#FCD34D] rounded-lg p-6 space-y-3">
+              <div className="flex items-center gap-2 text-[#B45309] font-bold text-sm">
                 <FileWarning className="w-5 h-5" />
                 Clearer Photo Needed
               </div>
-              <p className="text-sm text-[#0D1B10]">{latestAnalysis.clarityNote}</p>
-              <p className="text-xs text-[#78350F]">
+              <p className="text-sm text-[#1B3020]">{latestAnalysis.clarityNote}</p>
+              <p className="text-xs text-[#4A5750]">
                 Try capturing a sharp daylight close-up showing the affected leaves or insects clearly, then run the check again.
               </p>
             </div>
           ) : (
-            <div className="agrivision-white-card rounded-xl p-5 sm:p-6 space-y-5">
+            <div className="bg-white border border-[#E2DDD0] rounded-lg p-5 sm:p-6 space-y-5">
               {/* Top Result Summary */}
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DCE7D7] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2DDD0] pb-4">
                 <div>
-                  <div className="text-xs font-medium text-[#4A614E]">
+                  <div className="text-xs text-[#59655E]">
                     Screened for {latestAnalysis.analyzedCrop}
                   </div>
-                  <h2 className="font-display text-xl font-bold text-[#0D1B10] mt-0.5">
+                  <h2 className="font-display text-xl font-semibold text-[#1B3020] mt-0.5">
                     {latestAnalysis.possibleCondition}
                   </h2>
-                  <div className="text-xs text-[#384F3C] mt-1">
+                  <div className="text-xs text-[#4A5750] mt-1">
                     {latestAnalysis.clarityNote}
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-md bg-[#F5F8F3] border border-[#D2DFCE] text-[#0D1B10] text-xs font-semibold">
+                  <span className="px-2.5 py-1 rounded-md bg-[#F4F2EC] text-[#132A1E] text-xs font-semibold">
                     {latestAnalysis.conditionCategory}
                   </span>
                   <span
@@ -427,28 +424,28 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
                 </div>
               </div>
 
-              {/* Symptoms and Causes */}
+              {/* Symptoms & Causes */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-4 space-y-2">
-                  <div className="text-xs font-bold text-[#0D1B10]">
+                <div className="bg-[#FAF9F5] border border-[#E5E1D8] rounded-xl p-4 space-y-2">
+                  <div className="text-xs font-bold text-[#132A1E]">
                     Visible Symptoms Observed
                   </div>
-                  <ul className="space-y-1.5 text-xs text-[#2B402F]">
+                  <ul className="space-y-1.5 text-xs text-[#3F4D45]">
                     {latestAnalysis.visibleSymptoms.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
-                        <span className="text-[#1E6B2B] font-bold">•</span>
+                        <span className="text-[#1F5137] font-bold">•</span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="bg-[#F5F8F3] border border-[#DCE7D7] rounded-xl p-4 space-y-2">
-                  <div className="text-xs font-bold text-[#0D1B10]">Possible Causes</div>
-                  <ul className="space-y-1.5 text-xs text-[#2B402F]">
+                <div className="bg-[#FAF9F5] border border-[#E5E1D8] rounded-xl p-4 space-y-2">
+                  <div className="text-xs font-bold text-[#132A1E]">Possible Causes</div>
+                  <ul className="space-y-1.5 text-xs text-[#3F4D45]">
                     {latestAnalysis.possibleCauses.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
-                        <span className="text-[#9A6B04] font-bold">•</span>
+                        <span className="text-[#B45309] font-bold">•</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -456,23 +453,23 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
                 </div>
               </div>
 
-              {/* Preventive and Safe Treatment Categories */}
+              {/* Preventive & Safe Treatment Categories */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-[#F2F8F1] border border-[#CBE0C7] rounded-xl p-4 space-y-2">
-                  <div className="text-xs font-bold text-[#1E6B2B]">
+                <div className="bg-[#F3F8F4] border border-[#CFE2D4] rounded-xl p-4 space-y-2">
+                  <div className="text-xs font-bold text-[#132A1E]">
                     Preventive Farm Steps
                   </div>
-                  <ul className="space-y-1.5 text-xs text-[#1E3323]">
+                  <ul className="space-y-1.5 text-xs text-[#2B3D32]">
                     {latestAnalysis.preventiveMeasures.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
-                        <span className="font-mono font-bold text-[#1E6B2B]">{idx + 1}.</span>
+                        <span className="font-mono font-bold text-[#1F5137]">{idx + 1}.</span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="bg-[#FFFBEB] border border-[#FCD34D] rounded-xl p-4 space-y-2">
+                <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-4 space-y-2">
                   <div className="text-xs font-bold text-[#92400E]">
                     Safe Treatment Categories (Verify Local Rate)
                   </div>
@@ -488,17 +485,17 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
               </div>
 
               {/* When to Consult Expert */}
-              <div className="bg-[#FEF2F2] border border-[#FCA5A5] rounded-xl p-4 flex items-start gap-2.5 text-xs text-[#991B1B]">
-                <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#DC2626]" />
+              <div className="bg-[#FEF2F2] border border-[#FECACA] rounded-xl p-4 flex items-start gap-2.5 text-xs text-[#991B1B]">
+                <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#7F1D1D]">When to Consult KVK / Agriculture Officer: </strong>
+                  <strong>When to Consult KVK / Agriculture Officer: </strong>
                   {latestAnalysis.whenToConsultExpert}
                 </div>
               </div>
 
-              {/* Disclaimer and Follow-up Action */}
-              <div className="pt-2 border-t border-[#DCE7D7] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[11px] text-[#4A614E]">
+              {/* Disclaimer & Follow-up Action */}
+              <div className="pt-2 border-t border-[#E2DDD0] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[11px] text-[#59655E]">
                   {latestAnalysis.disclaimer}
                 </span>
                 <button
@@ -508,9 +505,9 @@ export const CropHealthPage: React.FC<CropHealthPageProps> = ({
                       `My Crop Health photo check suggested "${latestAnalysis.possibleCondition}" (${latestAnalysis.confidenceLevel} confidence). Based on my farm weather and crop stage, what safe steps should I take this week?`
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg agrivision-btn-gradient text-white text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#1B3020] text-white text-xs font-semibold hover:bg-[#234729] cursor-pointer"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#F5C72E]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#D9BE77]" />
                   Discuss with Farming Assistant
                 </button>
               </div>

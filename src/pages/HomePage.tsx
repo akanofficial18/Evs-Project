@@ -222,26 +222,26 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="space-y-0">
-      {/* 1. Sunlit Daylight Editorial Hero (Matches Original Light Design + Logo Sun/Sprout Accents) */}
-      <section className="relative bg-white text-[#132217] overflow-hidden border-b border-[#DCE7D7]">
+      {/* 1. Hereford-Inspired Full-Bleed Organic Hero */}
+      <section className="relative bg-[#1B3020] text-white overflow-hidden">
         <img
           src={BHUMI_IMAGES.heroFarmland}
           alt="Sunlit cultivated farm rows across natural landscape"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(100deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 250, 244, 0.90) 48%, rgba(252, 249, 236, 0.55) 85%, rgba(245, 199, 46, 0.16) 100%)',
+              'linear-gradient(98deg, rgba(20, 34, 23, 0.92) 0%, rgba(27, 48, 32, 0.78) 52%, rgba(27, 48, 32, 0.42) 100%)',
           }}
         />
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24">
           <div className="max-w-2xl space-y-5">
-            <div className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-[#1E6B2B]">
-              <span className="inline-flex items-center justify-center w-7 h-7 bg-white rounded-lg p-0.5 shrink-0 ring-1 ring-[#DCE7D7] shadow-sm">
+            <div className="flex items-center gap-2.5 text-xs font-semibold tracking-wide text-[#D9BE77]">
+              <span className="inline-flex items-center justify-center w-7 h-7 bg-white rounded-md p-0.5 shrink-0">
                 <img
                   src="/assets/aistudio/image_98e911e5.png"
                   alt="AgriVision logo"
@@ -252,137 +252,139 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <h1
-              className="font-display font-bold text-[#132217] leading-[1.08] tracking-tight text-balance"
-              style={{ fontSize: 'clamp(2.25rem, 4.2vw, 3.75rem)' }}
+              className="font-display font-bold text-white leading-[1.1] text-balance"
+              style={{ fontSize: 'clamp(2.2rem, 4vw, 3.55rem)' }}
             >
               Clear Soil, Crop and Daily Care Guidance for Your Farm.
             </h1>
 
-            <p className="text-base text-[#384F3C] leading-relaxed max-w-xl">
+            <p className="text-base text-[#E6E3DA] leading-relaxed max-w-xl">
               Manage your plot details and crop calendar, explore root growth in 3D, check leaf photos for visible symptoms, and ask grounded questions in your own language.
             </p>
 
-            <div className="flex flex-wrap items-center gap-5 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate(farm.isConfigured ? 'simulator' : 'my-farm')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg agrivision-btn-gradient text-white text-sm font-bold cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#C89D3C] hover:bg-[#B88D2E] text-[#142217] text-sm font-bold transition-colors duration-150 cursor-pointer"
               >
                 {farm.isConfigured ? t.home.openSimulator : 'Set Up My Farm'}
-                <ArrowRight className="w-4 h-4 text-[#F5C72E]" />
+                <ArrowRight className="w-4 h-4" />
               </button>
 
               <a
                 href="#tutorials"
-                className="text-sm font-semibold text-[#1E6B2B] hover:text-[#132217] underline underline-offset-4 transition-colors duration-150"
+                className="text-sm font-semibold text-white hover:text-[#D9BE77] underline underline-offset-4 transition-colors duration-150"
               >
                 Read Step-by-Step Tutorials
               </a>
             </div>
           </div>
         </div>
+
+        {/* Subtle Organic Torn/Curved Paper Horizon Edge into #FAF8F2 */}
+        <svg
+          viewBox="0 0 1440 44"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          className="relative z-10 block w-full h-7 sm:h-10 text-[#FAF8F2]"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 24C240 42 480 6 720 22C960 38 1200 10 1440 24V44H0V24Z"
+            fill="currentColor"
+          />
+        </svg>
       </section>
 
-      {/* 2. Saved Farm and Today's Status Strip */}
-      <section className="max-w-[1320px] mx-auto px-4 sm:px-8 pt-8 pb-10">
-        <div className="agrivision-white-card rounded-xl overflow-hidden">
-          <div className="h-[3px] w-full agrivision-accent-bar" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#DCE7D7]">
-            <div className="p-5 space-y-1.5 hover:bg-[#F7FAF4] transition-colors duration-150">
-              <div className="text-xs font-medium text-[#4A614E]">Saved Farm and Crop</div>
-              <div className="font-display text-base font-bold text-[#132217] truncate">
-                {activeCrop.varietyName.split(' (')[0]}
-              </div>
-              <div className="text-xs text-[#384F3C] truncate">
-                {farm.resolvedLocationName || farm.locationQuery} ·{' '}
-                {formatAreaSummary(farm.landArea, farm.areaUnit)} · {activeSoil.label}
-              </div>
+      {/* 2. Saved Farm & Today's Status Strip */}
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-8 pt-6 pb-12">
+        <div className="bg-white border border-[#E2DDD0] rounded-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2DDD0]">
+          <div className="p-5 space-y-1">
+            <div className="text-xs text-[#53624E]">Saved Farm and Crop</div>
+            <div className="font-display text-base font-bold text-[#1B3020] truncate">
+              {activeCrop.varietyName.split(' (')[0]}
             </div>
+            <div className="text-xs text-[#3C4A3D] truncate">
+              {farm.resolvedLocationName || farm.locationQuery} ·{' '}
+              {formatAreaSummary(farm.landArea, farm.areaUnit)} · {activeSoil.label}
+            </div>
+          </div>
 
-            <div className="p-5 space-y-1.5 hover:bg-[#F7FAF4] transition-colors duration-150">
-              <div className="text-xs font-medium text-[#4A614E]">Growth Stage and Calendar</div>
-              <div className="font-display text-base font-bold text-[#1E6B2B]">
-                {formatStageLabel(simState.growthStage)}
-              </div>
-              <div className="text-xs text-[#384F3C] font-mono tabular-nums">
-                Day {simState.simulatedDay} of {totalDays} · {calendar.overdue.length + calendar.today.length} tasks due
-              </div>
+          <div className="p-5 space-y-1">
+            <div className="text-xs text-[#53624E]">Growth Stage and Calendar</div>
+            <div className="font-display text-base font-bold text-[#1B3020]">
+              {formatStageLabel(simState.growthStage)}
             </div>
+            <div className="text-xs text-[#3C4A3D] font-mono tabular-nums">
+              Day {simState.simulatedDay} of {totalDays} · {calendar.overdue.length + calendar.today.length} tasks due
+            </div>
+          </div>
 
-            <div className="p-5 space-y-1.5 hover:bg-[#F7FAF4] transition-colors duration-150">
-              <div className="text-xs font-medium text-[#4A614E]">
-                {weather.source === 'live-open-meteo'
-                  ? 'Live Local Weather (Open-Meteo)'
-                  : weather.source === 'illustrative-baseline'
-                  ? 'Estimated Seasonal Baseline'
-                  : 'Weather Unavailable'}
-              </div>
-              <div className="font-display text-base font-bold text-[#9A6B04] font-mono tabular-nums">
-                {weather.source === 'unavailable'
-                  ? 'Unavailable'
-                  : `${weather.temperatureC}°C · ${weather.humidityPct}% Humidity`}
-              </div>
-              <div className="text-xs text-[#384F3C] truncate">
-                {weather.source === 'illustrative-baseline'
-                  ? 'Not a live forecast (monthly avg)'
-                  : weather.condition}
-              </div>
+          <div className="p-5 space-y-1">
+            <div className="text-xs text-[#53624E]">
+              {weather.source === 'live-open-meteo'
+                ? 'Live Local Weather (Open-Meteo)'
+                : weather.source === 'illustrative-baseline'
+                ? 'Estimated Seasonal Baseline'
+                : 'Weather Unavailable'}
             </div>
+            <div className="font-display text-base font-bold text-[#1B3020] font-mono tabular-nums">
+              {weather.source === 'unavailable'
+                ? 'Unavailable'
+                : `${weather.temperatureC}°C · ${weather.humidityPct}% Humidity`}
+            </div>
+            <div className="text-xs text-[#3C4A3D] truncate">
+              {weather.source === 'illustrative-baseline'
+                ? 'Not a live forecast (monthly avg)'
+                : weather.condition}
+            </div>
+          </div>
 
-            <div className="p-5 space-y-1.5 hover:bg-[#F7FAF4] transition-colors duration-150">
-              <div className="text-xs font-medium text-[#4A614E]">Latest Leaf Health Check</div>
-              <div className="font-display text-base font-bold text-[#132217] truncate">
-                {latestCropHealth ? latestCropHealth.possibleCondition : 'No photo checked yet'}
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('crop-health')}
-                className="text-xs font-bold text-[#1E6B2B] hover:text-[#3E912C] hover:underline transition-colors cursor-pointer"
-              >
-                {latestCropHealth ? 'View screening details' : 'Upload a leaf photo'}
-              </button>
+          <div className="p-5 space-y-1">
+            <div className="text-xs text-[#53624E]">Latest Leaf Health Check</div>
+            <div className="font-display text-base font-bold text-[#1B3020] truncate">
+              {latestCropHealth ? latestCropHealth.possibleCondition : 'No photo checked yet'}
             </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('crop-health')}
+              className="text-xs font-semibold text-[#234729] hover:underline cursor-pointer"
+            >
+              {latestCropHealth ? 'View screening details' : 'Upload a leaf photo'}
+            </button>
           </div>
         </div>
       </section>
 
-      {/* 3. Website Overview — Clean White Cards on Bright Botanical Canvas */}
-      <section className="max-w-[1320px] mx-auto px-4 sm:px-8 py-10 border-t border-[#DCE7D7]">
+      {/* 3. Website Overview — Four Dedicated Farming Sections */}
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-8 py-10 border-t border-[#E2DDD0]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
-              <div className="text-xs font-bold text-[#9A6B04] tracking-wide">
+              <div className="text-xs font-semibold text-[#8C6A22]">
                 Website Overview
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#132217] leading-tight text-balance">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1B3020] leading-tight text-balance">
                 Four connected tools built around one saved farm profile.
               </h2>
-              <p className="text-sm text-[#384F3C] leading-relaxed">
+              <p className="text-sm text-[#495747] leading-relaxed">
                 Every tab works independently while sharing your saved soil, crop, sowing date, and local weather so you never have to re-enter your farm details.
               </p>
             </div>
 
-            <div className="relative rounded-xl overflow-hidden border border-[#DCE7D7] aspect-[4/3] bg-white shadow-sm group">
+            <div className="rounded-lg overflow-hidden border border-[#E2DDD0] aspect-[4/3] bg-[#EAE5D9]">
               <img
                 src={BHUMI_IMAGES.farmerLeafInspection}
                 alt="Farmer checking green crop leaves in morning light"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover"
               />
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background:
-                    'linear-gradient(180deg, transparent 52%, rgba(19, 34, 23, 0.78) 100%)',
-                }}
-              />
-              <div className="absolute bottom-4 left-4 right-4 text-xs font-medium text-white">
-                Built for field clarity — live local weather, realistic crop cycles, and visual root depth checks.
-              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="lg:col-span-7 divide-y divide-[#E2DDD0] border-y border-[#E2DDD0]">
             {[
               {
                 num: '01.',
@@ -413,29 +415,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                 desc: 'Ask practical questions about today’s irrigation, yellowing leaves, or weekly care in English, Hindi, or Marathi—grounded directly in your saved farm data.',
               },
             ].map((item) => (
-              <button
+              <div
                 key={item.num}
-                type="button"
-                onClick={() => onNavigate(item.nav)}
-                className="agrivision-white-interactive-card rounded-xl p-6 text-left flex flex-col justify-between gap-5 group cursor-pointer"
+                className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <div className="space-y-2.5">
-                  <div className="font-mono text-xs font-bold text-[#9A6B04]">
-                    {item.num}
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-[#132217] group-hover:text-[#1E6B2B] transition-colors">
+                <div className="space-y-1.5 max-w-xl">
+                  <h3 className="font-display text-lg font-bold text-[#1B3020]">
+                    <span className="font-mono text-sm text-[#8C6A22] mr-2">{item.num}</span>
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#384F3C] leading-relaxed">
-                    {item.desc}
-                  </p>
+                  <p className="text-sm text-[#495747] leading-relaxed">{item.desc}</p>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E6B2B] group-hover:text-[#267B33] transition-colors">
-                  <span>{item.cta}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(item.nav)}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#234729] hover:text-[#8C6A22] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {item.cta}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             ))}
           </div>
         </div>
@@ -444,21 +444,21 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 4. Interactive Step-by-Step Website Tutorials */}
       <section
         id="tutorials"
-        className="agrivision-surface-gradient border-y border-[#DCE7D7] py-14 sm:py-16"
+        className="bg-[#F3EFE6] border-y border-[#E2DDD0] py-12 sm:py-16"
       >
         <div className="max-w-[1320px] mx-auto px-4 sm:px-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-xs font-bold text-[#9A6B04] tracking-wide">
+              <div className="text-xs font-semibold text-[#8C6A22]">
                 Step-by-Step Tutorials
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#132217] text-balance">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1B3020] text-balance">
                 How to use each part of AgriVision on your farm.
               </h2>
             </div>
 
             {/* Clean Interactive Tutorial Switcher */}
-            <div className="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-[#DCE7D7] shadow-sm">
+            <div className="flex flex-wrap gap-1.5 bg-[#E8E2D4] p-1 rounded-md">
               {TUTORIAL_TRACKS.map((track) => {
                 const isSelected = track.id === activeTutorialId;
                 return (
@@ -466,10 +466,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                     key={track.id}
                     type="button"
                     onClick={() => setActiveTutorialId(track.id)}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer ${
+                    className={`px-3.5 py-2 rounded text-xs font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer ${
                       isSelected
-                        ? 'agrivision-btn-gradient text-white shadow-sm'
-                        : 'text-[#384F3C] hover:text-[#132217] hover:bg-[#F5F8F3]'
+                        ? 'bg-[#1B3020] text-white'
+                        : 'text-[#3C4A3D] hover:text-[#1B3020]'
                     }`}
                   >
                     {track.tabLabel}
@@ -479,11 +479,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          <div
-            key={activeTutorial.id}
-            className="agrivision-white-card agrivision-panel-enter rounded-xl grid grid-cols-1 lg:grid-cols-12 overflow-hidden"
-          >
-            <div className="lg:col-span-5 relative bg-[#F5F8F3] min-h-[260px] overflow-hidden">
+          <div className="bg-white border border-[#E2DDD0] rounded-lg grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+            <div className="lg:col-span-5 bg-[#EAE5D9] min-h-[260px]">
               <img
                 src={activeTutorial.image}
                 alt={activeTutorial.imageAlt}
@@ -495,10 +492,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#132217]">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#1B3020]">
                     {activeTutorial.title}
                   </h3>
-                  <p className="text-sm text-[#384F3C] mt-1.5 leading-relaxed">
+                  <p className="text-sm text-[#495747] mt-1.5 leading-relaxed">
                     {activeTutorial.summary}
                   </p>
                 </div>
@@ -507,29 +504,29 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {activeTutorial.steps.map((step) => (
                     <div
                       key={step.number}
-                      className="border-t border-[#DCE7D7] pt-3 space-y-1"
+                      className="border-t border-[#E2DDD0] pt-3 space-y-1"
                     >
-                      <div className="font-mono text-xs font-bold text-[#1E6B2B]">
+                      <div className="font-mono text-xs font-semibold text-[#8C6A22]">
                         {step.number}
                       </div>
-                      <div className="text-sm font-bold text-[#132217]">{step.title}</div>
-                      <p className="text-xs text-[#384F3C] leading-relaxed">{step.detail}</p>
+                      <div className="text-sm font-bold text-[#1B3020]">{step.title}</div>
+                      <p className="text-xs text-[#495747] leading-relaxed">{step.detail}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#DCE7D7] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs text-[#4A614E]">
+              <div className="pt-4 border-t border-[#E2DDD0] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs text-[#53624E]">
                   Your progress and saved crop remain active when switching tabs.
                 </span>
                 <button
                   type="button"
                   onClick={() => onNavigate(activeTutorial.targetNav)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg agrivision-btn-gradient text-white text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#234729] hover:bg-[#1B3020] text-white text-xs font-semibold transition-colors duration-150 cursor-pointer"
                 >
                   {activeTutorial.actionLabel}
-                  <ArrowRight className="w-3.5 h-3.5 text-[#F5C72E]" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
