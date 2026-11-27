@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas-50: #F7F9F4;
+  --color-canvas-100: #EFF4EC;
+  --color-forest-900: #132217;
+  --color-forest-800: #267B33;
+  --color-forest-700: #47992D;
+  --color-forest-600: #5EAD34;
+  --color-leaf-lime: #A6CE39;
+  --color-sun-400: #F5C72E;
+  --color-sun-600: #C89614;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F7F9F4;
+    color: #132217;
+    color-scheme: light;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+.agrivision-dark-select {
+  color-scheme: light;
+}
+
+.agrivision-light-select {
+  color-scheme: light;
+}
+
+/* AgriVision Clean Light Editorial System + Logo Sun-to-Leaf Accents */
+.agrivision-hero-gradient {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(245, 199, 46, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(166, 206, 57, 0.14) 0%, transparent 50%),
+    linear-gradient(135deg, #FFFFFF 0%, #F7FAF4 55%, #F2F7EE 100%);
+}
+
+.agrivision-white-card {
+  background: #FFFFFF;
+  color: #132217;
+  border: 1px solid #DCE7D7;
+  box-shadow: 0 6px 20px -12px rgba(19, 34, 23, 0.12);
+}
+
+.agrivision-white-interactive-card {
+  background: #FFFFFF;
+  color: #132217;
+  border: 1px solid #DCE7D7;
+  box-shadow: 0 4px 14px -10px rgba(19, 34, 23, 0.1);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.agrivision-white-interactive-card:hover {
+  transform: translateY(-2px);
+  border-color: #5EAD34;
+  box-shadow: 0 12px 26px -12px rgba(38, 123, 51, 0.22);
+}
+
+.agrivision-btn-gradient {
+  background: linear-gradient(135deg, #1E6B2B 0%, #3E912C 55%, #5EAD34 100%);
+  box-shadow: 0 4px 12px -4px rgba(38, 123, 51, 0.35);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.agrivision-btn-gradient:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 18px -6px rgba(38, 123, 51, 0.42);
+}
+
+.agrivision-btn-gradient:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.agrivision-sun-gradient {
+  background: linear-gradient(135deg, #F5C72E 0%, #E7B322 55%, #C89614 100%);
+  box-shadow: 0 4px 14px -6px rgba(200, 150, 20, 0.45);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.agrivision-sun-gradient:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 8px 20px -6px rgba(200, 150, 20, 0.55);
+}
+
+.agrivision-sun-gradient:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.agrivision-accent-bar {
+  background: linear-gradient(90deg, #F5C72E 0%, #A6CE39 36%, #5EAD34 72%, #267B33 100%);
+}
+
+.agrivision-surface-gradient {
+  background: linear-gradient(180deg, #EFF4EC 0%, #F7F9F4 100%);
+}
+
+.agrivision-mesh-bg {
+  background-image:
+    radial-gradient(at 15% 10%, rgba(166, 206, 57, 0.08) 0px, transparent 45%),
+    radial-gradient(at 85% 5%, rgba(245, 199, 46, 0.08) 0px, transparent 40%);
+}
+
+@keyframes agrivisionFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.agrivision-panel-enter {
+  animation: agrivisionFadeSlide 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Range sliders: clean botanical track with crisp white/green thumb */
+input[type="range"].bhumi-slider,
+input[type="range"].bhumi-slider-light {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #D2E2CE, #5EAD34);
+  outline: none;
+}
+
+input[type="range"].bhumi-slider::-webkit-slider-thumb,
+input[type="range"].bhumi-slider-light::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1E6B2B;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(19, 34, 23, 0.3);
+  cursor: pointer;
+}

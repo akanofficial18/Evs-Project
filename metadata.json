@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix BHUMI 3D",
+  "description": "India\u0027s Smart Soil, Seed \u0026 Agricultural 3D Simulation Platform — integrating Indian soil profiles, traditional crop varieties, climate compatibility, interactive 3D land simulation, and sustainable EVS analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
